@@ -1,0 +1,886 @@
+/* Custom Theme - Global Design System for Frappe v16 */
+
+/* 1. Global semantic tokens */
+
+html[data-custom-theme] {
+    color-scheme: var(--ct-color-scheme, light);
+
+    --primary: var(--ct-primary) !important;
+    --primary-color: var(--ct-primary) !important;
+    --brand-color: var(--ct-primary);
+    --btn-primary: var(--ct-primary) !important;
+
+    --bg-color: var(--ct-background) !important;
+    --fg-color: var(--ct-card) !important;
+    --card-bg: var(--ct-card) !important;
+    --modal-bg: var(--ct-card) !important;
+    --popover-bg: var(--ct-card) !important;
+
+    --navbar-bg: var(--ct-navbar) !important;
+    --desk-sidebar-bg: var(--ct-sidebar) !important;
+
+    --surface-base: var(--ct-card) !important;
+    --surface-sidebar: var(--ct-sidebar) !important;
+    --surface-elevation-1: var(--ct-card);
+    --surface-elevation-2: var(--ct-card);
+    --surface-elevation-3: var(--ct-card);
+
+    --ct-hover: color-mix(in srgb, var(--ct-primary) 8%, var(--ct-card));
+    --ct-selected: color-mix(in srgb, var(--ct-primary) 16%, var(--ct-card));
+
+    --ct-primary-hover: color-mix(in srgb, var(--ct-primary) 90%, var(--ct-primary-text) 10%);
+    --ct-primary-active: color-mix(in srgb, var(--ct-primary) 80%, var(--ct-primary-text) 20%);
+
+    --surface-gray-1: color-mix(in srgb, var(--ct-text) 4%, var(--ct-card));
+    --surface-gray-2: var(--ct-input);
+    --surface-gray-3: var(--ct-hover);
+    --surface-gray-4: var(--ct-selected);
+    --surface-gray-5: color-mix(in srgb, var(--ct-text) 30%, var(--ct-card));
+    --surface-gray-6: color-mix(in srgb, var(--ct-text) 45%, var(--ct-card));
+    --surface-gray-7: color-mix(in srgb, var(--ct-text) 60%, var(--ct-card));
+    --surface-gray-8: var(--ct-primary-active);
+    --surface-gray-9: var(--ct-primary-hover);
+    --surface-gray-10: var(--ct-primary);
+
+    --ink-gray-1: color-mix(in srgb, var(--ct-text) 15%, var(--ct-card));
+    --ink-gray-2: color-mix(in srgb, var(--ct-text) 25%, var(--ct-card));
+    --ink-gray-3: color-mix(in srgb, var(--ct-text) 45%, var(--ct-card));
+    --ink-gray-4: color-mix(in srgb, var(--ct-text) 55%, var(--ct-card));
+    --ink-gray-5: color-mix(in srgb, var(--ct-text) 65%, var(--ct-card));
+    --ink-gray-6: color-mix(in srgb, var(--ct-text) 75%, var(--ct-card));
+    --ink-gray-7: var(--ct-text);
+    --ink-gray-8: var(--ct-text);
+    --ink-gray-9: var(--ct-text);
+
+    --outline-gray-1: var(--ct-border);
+    --outline-gray-2: color-mix(in srgb, var(--ct-text) 15%, var(--ct-border));
+    --outline-gray-3: color-mix(in srgb, var(--ct-text) 30%, var(--ct-border));
+    --outline-gray-4: color-mix(in srgb, var(--ct-text) 40%, var(--ct-border));
+    --outline-gray-5: color-mix(in srgb, var(--ct-text) 50%, var(--ct-border));
+    --outline-gray-6: color-mix(in srgb, var(--ct-text) 65%, var(--ct-border));
+    --outline-gray-7: color-mix(in srgb, var(--ct-text) 80%, var(--ct-border));
+    --outline-gray-8: var(--ct-text);
+    --outline-gray-9: var(--ct-text);
+
+    --text-color: var(--ct-text) !important;
+    --heading-color: var(--ct-text) !important;
+    --text-muted: var(--ink-gray-6);
+    --text-light: var(--ink-gray-5);
+    --placeholder-color: var(--ink-gray-4);
+
+    --border-color: var(--ct-border) !important;
+    --dark-border-color: var(--outline-gray-2);
+    --table-border-color: var(--ct-border);
+    --btn-group-border-color: var(--ct-border);
+
+    --control-bg: var(--ct-input) !important;
+    --control-bg-on-gray: var(--ct-hover);
+    --disabled-control-bg: var(--surface-gray-1);
+
+    --btn-default-bg: var(--ct-input);
+    --btn-default-hover-bg: var(--ct-hover);
+    --btn-ghost-hover-bg: var(--ct-hover);
+
+    --sidebar-select-color: var(--ct-selected);
+    --fg-hover-color: var(--ct-hover);
+    --highlight-color: var(--ct-selected);
+    --subtle-accent: var(--ct-hover);
+    --subtle-fg: var(--ct-selected);
+
+    --checkbox-color: var(--ct-primary);
+    --progress-bar-bg: var(--ct-primary);
+    --date-active-bg: var(--ct-primary);
+    --date-active-text: var(--ct-primary-text);
+    --focus-outline-default: 2px solid var(--ct-primary);
+
+    --ct-radius: 8px;
+    --ct-card-radius: 12px;
+    --ct-shadow: 0 4px 16px color-mix(in srgb, var(--ct-text) 8%, transparent);
+
+    scrollbar-color: var(--ct-border) var(--ct-background);
+}
+
+/* 2. Main page surfaces */
+
+html[data-custom-theme] :is(
+    body,
+    .page-container,
+    .page-head,
+    .layout-main
+) {
+    background-color: var(--ct-background);
+    color: var(--ct-text);
+}
+
+/* 3. Navbar */
+
+html[data-custom-theme] .navbar {
+    background-color: var(--ct-navbar) !important;
+    color: var(--ct-navbar-text);
+
+    --text-color: var(--ct-navbar-text);
+    --heading-color: var(--ct-navbar-text);
+    --ink-gray-9: var(--ct-navbar-text);
+    --ink-gray-8: var(--ct-navbar-text);
+    --ink-gray-7: var(--ct-navbar-text);
+    --icon-stroke: currentColor;
+}
+
+html[data-custom-theme] .navbar .nav-link {
+    color: var(--ct-navbar-text) !important;
+}
+
+/* 4. Sidebar */
+
+html[data-custom-theme] .body-sidebar {
+    background-color: var(--ct-sidebar) !important;
+    color: var(--ct-sidebar-text);
+
+    --text-color: var(--ct-sidebar-text);
+    --heading-color: var(--ct-sidebar-text);
+    --ink-gray-9: var(--ct-sidebar-text);
+    --ink-gray-8: var(--ct-sidebar-text);
+    --ink-gray-7: var(--ct-sidebar-text);
+    --ink-gray-6: color-mix(in srgb, var(--ct-sidebar-text) 80%, var(--ct-sidebar));
+    --icon-stroke: currentColor;
+}
+
+html[data-custom-theme] .layout-side-section {
+    background-color: var(--ct-sidebar);
+}
+
+html[data-custom-theme] .standard-sidebar-item {
+    border-radius: var(--ct-radius);
+}
+
+html[data-custom-theme] .standard-sidebar-item:hover {
+    background-color: var(--ct-hover);
+}
+
+html[data-custom-theme] .body-sidebar :is(
+    .active-sidebar,
+    .standard-sidebar-item.selected,
+    .standard-sidebar-item.active,
+    [aria-current="page"]
+) {
+    background-color: var(--ct-selected) !important;
+    color: var(--ct-text);
+}
+
+/* 5. Espresso buttons */
+
+html[data-custom-theme]
+.es-button:is(:not([data-theme]), [data-theme="gray"]):not(.btn-danger):not(.btn-success):not(.btn-warning) {
+
+    --bt-solid-bg: var(--ct-button-bg, var(--ct-primary)) !important;
+
+    --bt-solid-fg: var(--ct-button-text, var(--ct-primary-text)) !important;
+
+    --bt-solid-bg-hover: var(--ct-button-hover, var(--ct-primary-hover)) !important;
+
+    --bt-solid-bg-active: var(--ct-button-hover, var(--ct-primary-active)) !important;
+
+    --bt-fill-bg: var(--ct-input);
+
+    --bt-fill-bg-hover: var(--ct-button-hover, var(--ct-hover));
+
+    --bt-fill-bg-active: var(--ct-selected);
+
+    --bt-fg: var(--ct-button-text, var(--ct-text));
+
+    --bt-border: var(--ct-button-border, var(--ct-border));
+
+    --bt-border-hover: var(--ct-button-border, var(--ct-primary));
+
+    --bt-outline-bg-active: var(--ct-selected);
+
+    --bt-disabled-bg: var(--ct-button-disabled, var(--surface-gray-1));
+
+    --bt-disabled-fg: var(--ink-gray-4);
+
+    --bt-disabled-border: var(--ct-button-border, var(--ct-border));
+
+    --bt-focus: 2px solid var(--ct-primary);
+}
+
+html[data-custom-theme]
+.es-button[data-variant="solid"]:is(:not([data-theme]), [data-theme="gray"]):not(.btn-danger):not(.btn-success):not(.btn-warning) {
+    border-color: var(--ct-button-border, transparent) !important;
+}
+
+/* 6. Legacy buttons */
+
+html[data-custom-theme]
+.btn.btn-primary:not(.es-button):not(.btn-danger):not(.btn-success):not(.btn-warning):not(:disabled):not(.disabled) {
+
+    background-color: var(--ct-button-bg, var(--ct-primary)) !important;
+
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+
+    border-color: var(--ct-button-border, var(--ct-primary)) !important;
+
+    border-radius: var(--ct-radius);
+}
+
+html[data-custom-theme]
+.btn.btn-primary:not(.es-button):not(.btn-danger):not(.btn-success):not(.btn-warning):not(:disabled):not(.disabled):hover {
+
+    background-color: var(--ct-button-hover, var(--ct-primary-hover)) !important;
+}
+
+html[data-custom-theme]
+.btn.btn-default:not(.es-button):not(.btn-danger):not(.btn-success):not(.btn-warning) {
+
+    background-color: var(--ct-input);
+
+    color: var(--ct-button-text, var(--ct-text));
+
+    border-color: var(--ct-button-border, var(--ct-border));
+
+    border-radius: var(--ct-radius);
+}
+
+html[data-custom-theme]
+.btn.btn-default:not(.es-button):not(.btn-danger):not(.btn-success):not(.btn-warning):not(:disabled):not(.disabled):hover {
+
+    background-color: var(--ct-button-hover, var(--ct-hover));
+
+    border-color: var(--ct-button-border, var(--ct-primary));
+}
+
+html[data-custom-theme]
+.btn:is(.btn-primary, .btn-default):not(.es-button):not(.btn-danger):not(.btn-success):not(.btn-warning):is(:disabled, .disabled) {
+
+    background-color: var(--ct-button-disabled, var(--surface-gray-1)) !important;
+
+    border-color: var(--ct-button-border, var(--ct-border)) !important;
+
+    color: var(--ink-gray-4) !important;
+}
+
+/* 7. Inputs and filters */
+
+html[data-custom-theme] .form-control {
+    background-color: var(--ct-input);
+    color: var(--ct-text);
+    border-color: var(--ct-border);
+    border-radius: var(--ct-radius);
+}
+
+html[data-custom-theme]
+.form-control:not(:disabled):not([readonly]):not([aria-invalid="true"]):focus {
+    border-color: var(--ct-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ct-primary) 16%, transparent);
+}
+
+html[data-custom-theme] .form-control::placeholder {
+    color: var(--placeholder-color);
+}
+
+/* 8. Workspace and dashboard cards */
+
+html[data-custom-theme] :is(
+    .frappe-card,
+    .widget,
+    .number-widget-box
+) {
+    background-color: var(--ct-card);
+    border-color: var(--ct-border);
+    border-radius: var(--ct-card-radius);
+    box-shadow: var(--ct-shadow);
+}
+
+html[data-custom-theme]
+[data-page-route="Workspaces"] .layout-main-section {
+    background-color: var(--ct-background);
+}
+
+/* 9. Forms */
+
+html[data-custom-theme] :is(
+    .form-layout,
+    .form-page,
+    .layout-main-section
+) {
+    background-color: var(--ct-card);
+    border-color: var(--ct-border);
+}
+
+html[data-custom-theme] .form-layout {
+    border-radius: var(--ct-card-radius);
+}
+
+html[data-custom-theme] .control-label {
+    color: var(--ct-text);
+}
+
+/* 10. List views and child tables */
+
+html[data-custom-theme] :is(
+    .list-row-head,
+    .grid-heading-row
+) {
+    background-color: var(--ct-selected);
+    color: var(--ct-text);
+    border-color: var(--ct-border);
+}
+
+html[data-custom-theme] :is(
+    .list-row,
+    .grid-row
+) {
+    border-color: var(--ct-border);
+}
+
+html[data-custom-theme] :is(
+    .list-row,
+    .grid-row
+):hover {
+    background-color: var(--ct-hover);
+}
+
+/* 11. Dropdowns, dialogs and suggestions */
+
+html[data-custom-theme] :is(
+    .dropdown-menu,
+    .modal-content,
+    .awesomplete > ul,
+    .popover
+) {
+    background-color: var(--ct-card);
+    color: var(--ct-text);
+    border-color: var(--ct-border);
+    border-radius: var(--ct-card-radius);
+    box-shadow: var(--ct-shadow);
+
+    --text-color: var(--ct-text);
+    --heading-color: var(--ct-text);
+    --ink-gray-9: var(--ct-text);
+    --ink-gray-8: var(--ct-text);
+    --ink-gray-7: var(--ct-text);
+    --ink-gray-6: var(--ct-text);
+    --icon-stroke: currentColor;
+}
+
+html[data-custom-theme] .dropdown-item {
+    color: var(--ct-text);
+}
+
+html[data-custom-theme] .dropdown-item:hover {
+    background-color: var(--ct-hover);
+}
+
+/* 12. Form tabs */
+
+html[data-custom-theme] .form-tabs-list
+.form-tabs .nav-item .nav-link {
+    color: var(--ct-tab-text, var(--ct-text)) !important;
+}
+
+html[data-custom-theme] .form-tabs-list
+.form-tabs .nav-item .nav-link:hover {
+    color: var(--ct-active-tab-text, var(--ct-primary)) !important;
+}
+
+html[data-custom-theme] .form-tabs-list
+.form-tabs .nav-item .nav-link.active {
+    color: var(--ct-active-tab-text, var(--ct-primary)) !important;
+
+    border-bottom-color:
+        var(--ct-active-tab-underline, var(--ct-primary)) !important;
+}
+
+/* 13. Smooth interactions */
+
+@media (prefers-reduced-motion: no-preference) {
+    html[data-custom-theme]
+    :is(.btn, .es-button, .form-control, .standard-sidebar-item) {
+        transition:
+            background-color 150ms ease,
+            border-color 150ms ease,
+            color 150ms ease;
+    }
+}
+
+
+/* 14. General typography settings */
+
+html[data-custom-theme][style*="--ct-font-family"] {
+    --font-stack: var(--ct-font-family);
+    --font-family-sans-serif: var(--ct-font-family);
+}
+
+html[data-custom-theme][style*="--ct-font-family"] body,
+html[data-custom-theme][style*="--ct-font-family"]
+:is(.form-control, .btn, .es-button, .control-label,
+.list-row, .list-row-head, .sidebar-item-label) {
+    font-family: var(--ct-font-family);
+}
+
+html[data-custom-theme][style*="--ct-font-size"] body,
+html[data-custom-theme][style*="--ct-font-size"]
+:is(.form-control, .btn, .es-button, .control-label,
+.list-row, .list-row-head, .sidebar-item-label) {
+    font-size: var(--ct-font-size);
+}
+
+
+/* 15. List View Settings */
+
+/* Filter background */
+html[data-custom-theme][style*="--ct-filter-bg:"]
+:is(.standard-filter-section, .filter-area) .form-control {
+    background-color: var(--ct-filter-bg);
+}
+
+/* Filter text */
+html[data-custom-theme][style*="--ct-filter-text:"]
+:is(.standard-filter-section, .filter-area) .form-control {
+    color: var(--ct-filter-text);
+}
+
+/* Table header background */
+html[data-custom-theme][style*="--ct-list-header-bg:"]
+.list-row-head {
+    background-color: var(--ct-list-header-bg);
+}
+
+/* Table header text */
+html[data-custom-theme][style*="--ct-list-header-text:"]
+.list-row-head {
+    color: var(--ct-list-header-text) !important;
+    --text-color: var(--ct-list-header-text);
+    --text-muted: var(--ct-list-header-text);
+}
+
+html[data-custom-theme][style*="--ct-list-header-text:"]
+.list-row-head :is(.list-row-col, .text-muted, a) {
+    color: var(--ct-list-header-text) !important;
+}
+
+/* Table row background */
+html[data-custom-theme][style*="--ct-list-row-bg:"]
+.list-row-container .list-row:not(.list-row-head) {
+    background-color: var(--ct-list-row-bg);
+}
+
+/* Table row text */
+html[data-custom-theme][style*="--ct-list-row-text:"]
+.list-row-container .list-row:not(.list-row-head) {
+    color: var(--ct-list-row-text);
+    --text-color: var(--ct-list-row-text);
+    --text-muted: var(--ct-list-row-text);
+}
+
+html[data-custom-theme][style*="--ct-list-row-text:"]
+.list-row:not(.list-row-head)
+:is(.list-row-col, .list-subject a, .text-muted) {
+    color: var(--ct-list-row-text);
+}
+
+/* Table borders */
+html[data-custom-theme][style*="--ct-list-border:"]
+:is(.list-row-container, .list-row, .list-row-head) {
+    border-color: var(--ct-list-border);
+    --border-color: var(--ct-list-border);
+    --table-border-color: var(--ct-list-border);
+}
+
+/* Row hover */
+html[data-custom-theme][style*="--ct-list-hover:"]
+.list-row-container:hover .list-row:not(.list-row-head) {
+    background-color: var(--ct-list-hover);
+}
+
+/* Row selection */
+html[data-custom-theme][style*="--ct-list-selected:"]
+.list-row-container:has(.list-row-checkbox:checked)
+.list-row:not(.list-row-head) {
+    background-color: var(--ct-list-selected);
+}
+
+/* Dropdown value */
+html[data-custom-theme][style*="--ct-dropdown-text:"]
+:is(.standard-filter-section, .filter-area)
+:is(.awesomplete > ul > li, .dropdown-item, select option) {
+    color: var(--ct-dropdown-text);
+}
+
+/* Dropdown highlight */
+html[data-custom-theme][style*="--ct-dropdown-highlight:"]
+:is(.standard-filter-section, .filter-area)
+.awesomplete {
+    --awesomplete-hover-bg: var(--ct-dropdown-highlight);
+}
+
+html[data-custom-theme][style*="--ct-dropdown-highlight:"]
+:is(.standard-filter-section, .filter-area)
+:is(.awesomplete > ul > li, .dropdown-item)
+:is(:hover, [aria-selected="true"], .active) {
+    background-color: var(--ct-dropdown-highlight);
+}
+
+
+/* 16. Form Settings */
+
+/* Field text colour */
+html[data-custom-theme][style*="--ct-field-text:"]
+.form-layout :is(.form-control, .control-value) {
+    color: var(--ct-field-text);
+}
+
+/* Field border colour */
+html[data-custom-theme][style*="--ct-field-border:"]
+.form-layout .frappe-control:not(.has-error)
+.form-control:not([aria-invalid="true"]) {
+    border-color: var(--ct-field-border);
+}
+
+/* Section background colour */
+html[data-custom-theme][style*="--ct-section-bg:"]
+.form-layout :is(.form-section, .section-head, .section-body) {
+    background-color: var(--ct-section-bg);
+}
+
+/* Mandatory field background */
+html[data-custom-theme][style*="--ct-mandatory-bg:"]
+.form-layout
+.frappe-control:has(.control-label.reqd):not(.has-error)
+.form-control:not(:disabled):not([readonly]):not([aria-invalid="true"]) {
+    background-color: var(--ct-mandatory-bg);
+}
+
+/* Read-only field background */
+html[data-custom-theme][style*="--ct-readonly-bg:"]
+.form-layout
+:is(.form-control[readonly], .form-control:disabled, .control-value, .like-disabled-input) {
+    background-color: var(--ct-readonly-bg);
+}
+
+
+/* 17. Professional Panel Settings */
+
+/* Right document sidebar */
+html[data-custom-theme] .layout-side-section,
+html[data-custom-theme] .form-sidebar {
+    background-color: var(--ct-card) !important;
+    color: var(--ct-text);
+    --text-color: var(--ct-text);
+    --heading-color: var(--ct-text);
+    --icon-stroke: currentColor;
+}
+
+html[data-custom-theme] .form-sidebar :is(
+    a, .form-sidebar-label, .text-muted, .text-light
+) {
+    color: var(--ct-text);
+}
+
+html[data-custom-theme] .form-sidebar .sidebar-section {
+    border-color: var(--ct-border);
+}
+
+/* Main navigation sidebar */
+html[data-custom-theme] .body-sidebar {
+    color: var(--ct-panel-text, var(--ct-sidebar-text));
+    --text-color: var(--ct-panel-text, var(--ct-sidebar-text));
+    --heading-color: var(--text-color);
+    --ink-gray-9: var(--text-color);
+    --ink-gray-8: var(--text-color);
+    --ink-gray-7: var(--text-color);
+}
+
+html[data-custom-theme] .body-sidebar .sidebar-item-label {
+    color: var(--ct-panel-text, var(--ct-sidebar-text));
+}
+
+/* Navigation icons */
+html[data-custom-theme] .body-sidebar .sidebar-item-icon {
+    color: var(--ct-panel-icon, var(--ct-sidebar-text));
+    --icon-stroke: currentColor;
+}
+
+/* Active menu */
+html[data-custom-theme] .body-sidebar :is(
+    .active-sidebar,
+    .standard-sidebar-item.selected,
+    .standard-sidebar-item.active,
+    [aria-current="page"]
+),
+html[data-custom-theme] .body-sidebar .active-sidebar .item-anchor {
+    background-color: var(--ct-active-menu-bg, var(--ct-primary)) !important;
+    color: var(--ct-active-menu-text, var(--ct-primary-text)) !important;
+}
+
+html[data-custom-theme] .body-sidebar :is(
+    .active-sidebar,
+    .standard-sidebar-item.selected,
+    .standard-sidebar-item.active,
+    [aria-current="page"]
+) :is(.sidebar-item-label, .sidebar-item-icon, a) {
+    color: var(--ct-active-menu-text, var(--ct-primary-text)) !important;
+    --icon-stroke: currentColor;
+}
+
+/* Sidebar hover */
+html[data-custom-theme] .body-sidebar
+.standard-sidebar-item:not(.active-sidebar):hover {
+    background-color: color-mix(
+        in srgb,
+        var(--ct-sidebar) 85%,
+        var(--ct-sidebar-text) 15%
+    );
+}
+
+/* Reset colour buttons */
+html[data-custom-theme] .ct-reset-color {
+    background-color: var(--ct-input) !important;
+    color: var(--ct-text) !important;
+    border: 1px solid var(--ct-border) !important;
+}
+
+html[data-custom-theme] .ct-reset-color:hover {
+    background-color: var(--ct-hover) !important;
+    color: var(--ct-text) !important;
+}
+
+
+/* 18. Primary Button Interaction */
+
+html[data-custom-theme] .page-head
+.primary-action:not(:disabled):not(.disabled):not([aria-disabled="true"]) {
+    transition: background-color 150ms ease,
+                border-color 150ms ease,
+                box-shadow 150ms ease;
+}
+
+html[data-custom-theme] .page-head
+.primary-action:not(:disabled):not(.disabled):not([aria-disabled="true"]):hover {
+    background-color: var(--ct-button-hover, var(--ct-primary-hover)) !important;
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+}
+
+html[data-custom-theme] .page-head
+.primary-action:not(:disabled):not(.disabled):not([aria-disabled="true"]):active {
+    background-color: color-mix(
+        in srgb,
+        var(--ct-button-hover, var(--ct-primary-hover)) 75%,
+        var(--ct-button-text, var(--ct-primary-text)) 25%
+    ) !important;
+
+    box-shadow: inset 0 2px 4px
+        color-mix(in srgb, currentColor 15%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-custom-theme] .page-head .primary-action {
+        transition: none;
+    }
+}
+
+
+/* 19. Toolbar Button Visibility */
+
+html[data-custom-theme] .page-head .es-button:is(:not([data-theme]), [data-theme="gray"]):not([data-variant="solid"]):not(.primary-action):not(.btn-danger):not(.btn-success):not(.btn-warning):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-invalid="true"]) {
+    --bt-fg: var(--ct-text);
+    background-color: var(--ct-input) !important;
+    color: var(--ct-text) !important;
+    border: 1px solid
+        var(--ct-button-border, var(--ct-border)) !important;
+    border-radius: var(--ct-radius);
+    --icon-stroke: currentColor;
+}
+
+html[data-custom-theme] .page-head .es-button:is(:not([data-theme]), [data-theme="gray"]):not([data-variant="solid"]):not(.primary-action):not(.btn-danger):not(.btn-success):not(.btn-warning):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-invalid="true"]):hover {
+    background-color:
+        var(--ct-button-hover, var(--ct-primary-hover)) !important;
+    color:
+        var(--ct-button-text, var(--ct-primary-text)) !important;
+}
+
+html[data-custom-theme] .page-head .es-button:is(:not([data-theme]), [data-theme="gray"]):not([data-variant="solid"]):not(.primary-action):not(.btn-danger):not(.btn-success):not(.btn-warning):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-invalid="true"]):active,
+html[data-custom-theme] .page-head .es-button:is(:not([data-theme]), [data-theme="gray"]):not([data-variant="solid"]):not(.primary-action):not(.btn-danger):not(.btn-success):not(.btn-warning):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-invalid="true"])[aria-haspopup][aria-expanded="true"] {
+    background-color: color-mix(
+        in srgb,
+        var(--ct-button-hover, var(--ct-primary-hover)) 75%,
+        var(--ct-button-text, var(--ct-primary-text)) 25%
+    ) !important;
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+}
+
+html[data-custom-theme] .page-head .es-button:is(:not([data-theme]), [data-theme="gray"]):not([data-variant="solid"]):not(.primary-action):not(.btn-danger):not(.btn-success):not(.btn-warning):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-invalid="true"]) .es-button__label {
+    color: inherit;
+}
+
+
+/* 20. List Filter Toolbar Visibility */
+
+html[data-custom-theme] .list-page-form :is(.filter-selector, .sort-selector) .btn.btn-default:not(:disabled):not(.disabled):not([aria-disabled="true"]) {
+    background-color: var(--ct-filter-bg, var(--ct-input)) !important;
+    color: var(--ct-text) !important;
+    border: 1px solid var(--ct-button-border, var(--ct-border)) !important;
+    --icon-stroke: currentColor;
+}
+
+html[data-custom-theme] .list-page-form :is(.filter-selector, .sort-selector) .btn.btn-default:not(:disabled):not(.disabled):not([aria-disabled="true"]) .icon,
+html[data-custom-theme] .list-page-form :is(.filter-selector, .sort-selector) .btn.btn-default:not(:disabled):not(.disabled):not([aria-disabled="true"]) .button-icon,
+html[data-custom-theme] .list-page-form :is(.filter-selector, .sort-selector) .btn.btn-default:not(:disabled):not(.disabled):not([aria-disabled="true"]) .button-label {
+    color: inherit !important;
+}
+
+html[data-custom-theme] .list-page-form :is(.filter-selector, .sort-selector) .btn.btn-default:not(:disabled):not(.disabled):not([aria-disabled="true"]) .icon use {
+    stroke: currentColor;
+}
+
+html[data-custom-theme] .list-page-form :is(.filter-selector, .sort-selector) .btn.btn-default:not(:disabled):not(.disabled):not([aria-disabled="true"]):hover {
+    background-color: var(--ct-button-hover, var(--ct-primary-hover)) !important;
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+}
+
+html[data-custom-theme] .list-page-form :is(.filter-selector, .sort-selector) .btn.btn-default:not(:disabled):not(.disabled):not([aria-disabled="true"]):active,
+html[data-custom-theme] .list-page-form :is(.filter-selector, .sort-selector) .btn.btn-default:not(:disabled):not(.disabled):not([aria-disabled="true"])[aria-expanded="true"] {
+    background-color: color-mix(
+        in srgb,
+        var(--ct-button-hover, var(--ct-primary-hover)) 75%,
+        var(--ct-button-text, var(--ct-primary-text)) 25%
+    ) !important;
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+}
+
+
+
+/* 21. Dynamic Navbar Settings */
+
+html[data-custom-theme] .page-head,
+html[data-custom-theme] .page-head .page-head-content {
+    background-color: var(--ct-navbar) !important;
+    color: var(--ct-navbar-text) !important;
+
+    --text-color: var(--ct-navbar-text);
+    --heading-color: var(--ct-navbar-text);
+    --text-muted: var(--ct-navbar-text);
+    --ink-gray-9: var(--ct-navbar-text);
+    --ink-gray-8: var(--ct-navbar-text);
+    --ink-gray-7: var(--ct-navbar-text);
+}
+
+html[data-custom-theme] .page-head
+:is(.title-text, .page-title, .breadcrumb, .breadcrumb-item) {
+    color: var(--ct-navbar-text) !important;
+}
+
+html[data-custom-theme] .page-head .breadcrumb a {
+    color: var(--ct-navbar-text) !important;
+}
+
+
+
+/* Comments and Activity Timeline Settings */
+
+html[data-custom-theme] .form-footer {
+    --bg-color: var(--ct-timeline-bg, var(--ct-background));
+    --text-color: var(--ct-timeline-text, var(--ct-text));
+    --text-neutral: var(--text-color);
+    --text-muted: var(--text-color);
+    --text-light: var(--text-color);
+    --heading-color: var(--text-color);
+    --dark-border-color: var(--ct-border);
+    --timeline-badge-color: var(--text-color);
+
+    background-color: var(--bg-color) !important;
+    color: var(--text-color);
+}
+
+html[data-custom-theme] .form-footer
+:is(.comment-box, .new-timeline, .form-timeline) {
+    background-color:
+        var(--ct-timeline-bg, var(--ct-background)) !important;
+
+    color:
+        var(--ct-timeline-text, var(--ct-text));
+}
+
+html[data-custom-theme] .form-footer
+.timeline-content.frappe-card {
+    background-color:
+        var(--ct-comment-bg, var(--ct-card)) !important;
+
+    color:
+        var(--ct-timeline-text, var(--ct-text)) !important;
+
+    border-color:
+        var(--ct-comment-border, var(--ct-border)) !important;
+}
+
+html[data-custom-theme] .form-footer
+:is(.comment-title, .timeline-item, .text-muted, .text-light, h4) {
+    color:
+        var(--ct-timeline-text, var(--ct-text)) !important;
+}
+
+html[data-custom-theme] .form-footer
+.comment-input-wrapper .ql-editor {
+    background-color: var(--ct-input);
+    color: var(--ct-text);
+}
+
+html[data-custom-theme] .form-footer
+.comment-input-wrapper .ql-editor.ql-blank::before {
+    color: var(--ct-text);
+}
+
+html[data-custom-theme] .form-footer
+.new-timeline::before {
+    border-left-color:
+        var(--ct-comment-border, var(--ct-border));
+}
+
+
+
+/* Complete Timeline Background Fix */
+
+html[data-custom-theme] .layout-main-section:has(.form-footer),
+html[data-custom-theme] .form-footer,
+html[data-custom-theme] .form-footer .after-save,
+html[data-custom-theme] .form-footer .comment-box,
+html[data-custom-theme] .form-footer .timeline,
+html[data-custom-theme] .form-footer .new-timeline {
+    background-color:
+        var(--ct-timeline-bg, var(--ct-background)) !important;
+
+    color:
+        var(--ct-timeline-text, var(--ct-text));
+}
+
+html[data-custom-theme] .form-footer
+:is(.comment-title, .timeline-item, .timeline-content,
+    .show-all-activity, .text-muted, .text-light, h4, h5) {
+    color:
+        var(--ct-timeline-text, var(--ct-text)) !important;
+}
+
+html[data-custom-theme] .form-footer
+.timeline-content.frappe-card {
+    background-color:
+        var(--ct-comment-bg, var(--ct-card)) !important;
+
+    border-color:
+        var(--ct-comment-border, var(--ct-border)) !important;
+}
+
+html[data-custom-theme] .form-footer
+:is(.timeline-badge, .timeline-dot) {
+    background-color:
+        var(--ct-timeline-bg, var(--ct-background)) !important;
+
+    color:
+        var(--ct-timeline-text, var(--ct-text));
+
+    --icon-stroke: currentColor;
+    --timeline-badge-color: currentColor;
+}
+
+html[data-custom-theme] .form-footer .new-timeline::before {
+    border-left-color:
+        var(--ct-comment-border, var(--ct-border)) !important;
+}

@@ -1,0 +1,646 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "autoname": "field:theme_code",
+ "creation": "2026-12-23 12:23:46.305845",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "theme_details",
+  "theme_name",
+  "theme_code",
+  "description",
+  "column_break_details",
+  "enabled",
+  "base_theme",
+  "general_settings",
+  "font_family",
+  "font_size",
+  "general_settings_column",
+  "text_color",
+  "border_color",
+  "list_view_settings",
+  "filter_background",
+  "filter_text_color",
+  "table_header_color",
+  "table_header_text_color",
+  "table_row_color",
+  "table_row_text_color",
+  "list_view_settings_column",
+  "table_border_color",
+  "table_row_hover_color",
+  "table_row_selection_color",
+  "dropdown_value_color",
+  "dropdown_highlight_color",
+  "form_settings",
+  "input_background",
+  "field_text_color",
+  "field_border_color",
+  "tab_text_color",
+  "active_tab_text_color",
+  "timeline_background_color",
+  "timeline_text_color",
+  "form_settings_column",
+  "form_background",
+  "readonly_field_color",
+  "mandatory_field_color",
+  "active_tab_underline_color",
+  "comment_background_color",
+  "comment_border_color",
+  "button_settings",
+  "primary_button_color",
+  "button_text_color",
+  "button_border_color",
+  "button_settings_column",
+  "button_hover_color",
+  "button_disabled_color",
+  "panel_desktop_settings",
+  "background_color",
+  "sidebar_color",
+  "sidebar_text_color",
+  "navbar_color",
+  "icon_size",
+  "panel_desktop_settings_column",
+  "icon_color",
+  "active_sidebar_color",
+  "active_sidebar_text_color",
+  "navbar_text_color",
+  "menu_icon_configuration",
+  "primary_color",
+  "card_background",
+  "secondary_button_color",
+  "navbar_search_background",
+  "sidebar_hover_color",
+  "form_label_color",
+  "input_focus_color",
+  "report_background",
+  "report_header_color",
+  "dialog_background",
+  "dialog_text_color",
+  "workspace_background",
+  "widget_background"
+ ],
+ "fields": [
+  {
+   "fieldname": "theme_details",
+   "fieldtype": "Section Break",
+   "label": "Theme Details"
+  },
+  {
+   "fieldname": "theme_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Theme Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "theme_code",
+   "fieldtype": "Data",
+   "label": "Theme Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "column_break_details",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "default": "Light",
+   "fieldname": "base_theme",
+   "fieldtype": "Select",
+   "label": "Base Theme",
+   "options": "Light\nDark",
+   "reqd": 1
+  },
+  {
+   "fieldname": "general_settings",
+   "fieldtype": "Section Break",
+   "label": "General Settings"
+  },
+  {
+   "fieldname": "font_family",
+   "fieldtype": "Select",
+   "label": "Font Family",
+   "description": "Select your preferred font family.",
+   "options": "Default\nInter\nArial\nRoboto\nPoppins\nOpen Sans\nVerdana\nGeorgia\nTahoma\nTimes New Roman",
+   "default": "Default"
+  },
+  {
+   "fieldname": "font_size",
+   "fieldtype": "Select",
+   "label": "Font Size (px)",
+   "description": "Select font size in pixels.",
+   "options": "Default\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20",
+   "default": "Default"
+  },
+  {
+   "fieldname": "general_settings_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "text_color",
+   "fieldtype": "Color",
+   "label": "Text Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "border_color",
+   "fieldtype": "Color",
+   "label": "Border Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "list_view_settings",
+   "fieldtype": "Section Break",
+   "label": "List View Settings"
+  },
+  {
+   "fieldname": "filter_background",
+   "fieldtype": "Color",
+   "label": "Filter Background Colour",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "filter_text_color",
+   "fieldtype": "Color",
+   "label": "Filter Text Colour",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "table_header_color",
+   "fieldtype": "Color",
+   "label": "Table Header Background",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "table_header_text_color",
+   "fieldtype": "Color",
+   "label": "Table Header Text Colour",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "table_row_color",
+   "fieldtype": "Color",
+   "label": "Table Row Background",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "table_row_text_color",
+   "fieldtype": "Color",
+   "label": "Table Row Text Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "list_view_settings_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "table_border_color",
+   "fieldtype": "Color",
+   "label": "Table Border Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "table_row_hover_color",
+   "fieldtype": "Color",
+   "label": "Row Hover Colour",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "table_row_selection_color",
+   "fieldtype": "Color",
+   "label": "Row Selection Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "dropdown_value_color",
+   "fieldtype": "Color",
+   "label": "Dropdown Value Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "dropdown_highlight_color",
+   "fieldtype": "Color",
+   "label": "Dropdown Highlight Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "form_settings",
+   "fieldtype": "Section Break",
+   "label": "Form Settings"
+  },
+  {
+   "fieldname": "input_background",
+   "fieldtype": "Color",
+   "label": "Field Background Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "field_text_color",
+   "fieldtype": "Color",
+   "label": "Field Text Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "field_border_color",
+   "fieldtype": "Color",
+   "label": "Field Border Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "tab_text_color",
+   "fieldtype": "Color",
+   "label": "Tab Text Colour",
+   "reqd": 0,
+   "hidden": 0,
+   "description": "Leave blank to use the theme colour."
+  },
+  {
+   "fieldname": "active_tab_text_color",
+   "fieldtype": "Color",
+   "label": "Active Tab Text Colour",
+   "reqd": 0,
+   "hidden": 0,
+   "description": "Leave blank to use the theme colour."
+  },
+  {
+   "fieldname": "timeline_background_color",
+   "fieldtype": "Color",
+   "label": "Timeline Background Colour",
+   "reqd": 0,
+   "hidden": 0,
+   "description": "Leave blank to use the theme colour."
+  },
+  {
+   "fieldname": "timeline_text_color",
+   "fieldtype": "Color",
+   "label": "Timeline Text Colour",
+   "reqd": 0,
+   "hidden": 0,
+   "description": "Leave blank to use the theme colour."
+  },
+  {
+   "fieldname": "form_settings_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "form_background",
+   "fieldtype": "Color",
+   "label": "Section Background Colour",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "readonly_field_color",
+   "fieldtype": "Color",
+   "label": "Read-only Field Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "mandatory_field_color",
+   "fieldtype": "Color",
+   "label": "Mandatory Field Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "active_tab_underline_color",
+   "fieldtype": "Color",
+   "label": "Active Tab Underline Colour",
+   "reqd": 0,
+   "hidden": 0,
+   "description": "Leave blank to use the theme colour."
+  },
+  {
+   "fieldname": "comment_background_color",
+   "fieldtype": "Color",
+   "label": "Comment Background Colour",
+   "reqd": 0,
+   "hidden": 0,
+   "description": "Leave blank to use the theme colour."
+  },
+  {
+   "fieldname": "comment_border_color",
+   "fieldtype": "Color",
+   "label": "Comment Border Colour",
+   "reqd": 0,
+   "hidden": 0,
+   "description": "Leave blank to use the theme colour."
+  },
+  {
+   "fieldname": "button_settings",
+   "fieldtype": "Section Break",
+   "label": "Button Settings"
+  },
+  {
+   "fieldname": "primary_button_color",
+   "fieldtype": "Color",
+   "label": "Button Background Colour",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "button_text_color",
+   "fieldtype": "Color",
+   "label": "Button Text Colour",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "button_border_color",
+   "fieldtype": "Color",
+   "label": "Button Border Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "button_settings_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "button_hover_color",
+   "fieldtype": "Color",
+   "label": "Button Hover Colour",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "button_disabled_color",
+   "fieldtype": "Color",
+   "label": "Button Disabled Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "panel_desktop_settings",
+   "fieldtype": "Section Break",
+   "label": "Panel & Desktop Settings"
+  },
+  {
+   "fieldname": "background_color",
+   "fieldtype": "Color",
+   "label": "Desktop Background Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "sidebar_color",
+   "fieldtype": "Color",
+   "label": "Panel Background Colour",
+   "reqd": 0,
+   "hidden": 0
+  },
+  {
+   "fieldname": "sidebar_text_color",
+   "fieldtype": "Color",
+   "label": "Panel Text Colour",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "navbar_color",
+   "fieldtype": "Color",
+   "label": "Navbar Background Colour",
+   "reqd": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "description": "Leave blank to use the base theme color."
+  },
+  {
+   "fieldname": "icon_size",
+   "fieldtype": "Select",
+   "label": "Icon Size (px)",
+   "options": "\n16\n18\n20\n22\n24\n26\n28\n30\n32",
+   "description": "Leave blank to use the default icon size."
+  },
+  {
+   "fieldname": "panel_desktop_settings_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "icon_color",
+   "fieldtype": "Color",
+   "label": "Panel Icon Colour",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "active_sidebar_color",
+   "fieldtype": "Color",
+   "label": "Active Menu Background",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "active_sidebar_text_color",
+   "fieldtype": "Color",
+   "label": "Active Menu Text Colour",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0
+  },
+  {
+   "fieldname": "navbar_text_color",
+   "fieldtype": "Color",
+   "label": "Navbar Text Colour",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 0,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "menu_icon_configuration",
+   "fieldtype": "Code",
+   "label": "Menu Icon Configuration",
+   "options": "JSON",
+   "hidden": 1
+  },
+  {
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Color",
+   "reqd": 0,
+   "hidden": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "card_background",
+   "fieldtype": "Color",
+   "label": "Card Background",
+   "reqd": 0,
+   "hidden": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "secondary_button_color",
+   "fieldtype": "Color",
+   "label": "Secondary Button Color",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "navbar_search_background",
+   "fieldtype": "Color",
+   "label": "Navbar Search Background",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "sidebar_hover_color",
+   "fieldtype": "Color",
+   "label": "Sidebar Hover Color",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "form_label_color",
+   "fieldtype": "Color",
+   "label": "Form Label Color",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "input_focus_color",
+   "fieldtype": "Color",
+   "label": "Input Focus Color",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "report_background",
+   "fieldtype": "Color",
+   "label": "Report Background",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "report_header_color",
+   "fieldtype": "Color",
+   "label": "Report Header Background",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "dialog_background",
+   "fieldtype": "Color",
+   "label": "Dialog Background",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "dialog_text_color",
+   "fieldtype": "Color",
+   "label": "Dialog Text Color",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "workspace_background",
+   "fieldtype": "Color",
+   "label": "Workspace Background",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "widget_background",
+   "fieldtype": "Color",
+   "label": "Widget Background",
+   "reqd": 0,
+   "description": "Leave blank to use the base theme color.",
+   "hidden": 1,
+   "in_list_view": 0
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-23 10:37:06.132538",
+ "modified_by": "Administrator",
+ "module": "Custom Theme",
+ "name": "Custom Theme Configuration",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "theme_name",
+ "track_changes": 1
+}

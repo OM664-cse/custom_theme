@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -34,12 +34,19 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/custom_theme/css/custom_theme.css"
-# app_include_js = "/assets/custom_theme/js/custom_theme.js"
+app_include_css = [
+    "/assets/custom_theme/css/custom_theme.css?v=077e6a655de4",
+    "/assets/custom_theme/css/material_symbols.css?v=d05d8cbc5b1c",
+    "/assets/custom_theme/css/icon_customizer.css?v=e562c6e612f0"
+]
+app_include_js = [
+    "/assets/custom_theme/js/icon_customizer.js?v=6812e92ecc9d",
+    "/assets/custom_theme/js/custom_theme.js?v=8abfd559839f"
+]
 
 # include js, css files in header of web template
-# web_include_css = "/assets/custom_theme/css/custom_theme.css"
-# web_include_js = "/assets/custom_theme/js/custom_theme.js"
+# web_include_css = "custom_theme.bundle.css"
+# web_include_js = "/assets/custom_theme/js/custom_theme.js?v=ad3a5676e353"
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "custom_theme/public/scss/website"

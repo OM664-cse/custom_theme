@@ -1,0 +1,53 @@
+# Copyright (c) 2026, Assimilate Technologies and contributors
+# For license information, please see license.txt
+
+import re
+
+import frappe
+from frappe import _
+from frappe.model.document import Document
+
+
+class CustomThemeConfiguration(Document):
+
+    def validate(self):
+        self.validate_theme_code()
+        self.validate_colors()
+
+    def validate_theme_code(self):
+        theme_code = (self.theme_code or "").strip()
+
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", theme_code):
+            frappe.throw(
+                _("Theme Code must contain lowercase letters, numbers or hyphens.")
+            )
+
+        if theme_code == "default":
+            frappe.throw(
+                _("The theme code 'default' is reserved.")
+            )
+
+        if not self.is_new() and theme_code != self.name:
+            frappe.throw(
+                _("Theme Code cannot be changed after creation.")
+            )
+
+        self.theme_code = theme_code
+
+    def validate_colors(self):
+        for field in self.meta.fields:
+            if field.fieldtype != "Color":
+                continue
+
+            value = (self.get(field.fieldname) or "").strip()
+
+            if not value and not field.reqd:
+                self.set(field.fieldname, None)
+                continue
+
+            if not re.fullmatch(r"#[0-9a-fA-F]{6}", value):
+                frappe.throw(
+                    _("{0} must be a valid HEX color.").format(field.label)
+                )
+
+            self.set(field.fieldname, value.lower())

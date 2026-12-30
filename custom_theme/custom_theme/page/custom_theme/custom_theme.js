@@ -68,10 +68,7 @@ frappe.pages["custom-theme"].on_page_load = function (wrapper) {
                 .text(theme.theme_name)
                 .appendTo(card);
 
-            $("<p>")
-                .addClass("text-muted")
-                .text(theme.description || "")
-                .appendTo(card);
+            
 
             $("<p>")
                 .addClass("text-muted")

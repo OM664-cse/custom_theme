@@ -14,6 +14,7 @@
     let mapping = {};
     let library = new Map();
     let libraryPromise = null;
+    let fluentLibrary = new Map();
     let observer = null;
     let scheduled = false;
     let contextMenu = null;
@@ -46,7 +47,32 @@
                         }
                     });
 
-                    return library;
+                    return fetch("/assets/custom_theme/icons/fluent_color/icons.json")
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error("Fluent library unavailable");
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            Object.entries(data.icons).forEach(([name, icon]) => {
+                                const key = "fluent:" + name;
+
+                                fluentLibrary.set(key, {
+                                    body: icon.body,
+                                    width: icon.width || data.width || 24,
+                                    height: icon.height || data.height || 24
+                                });
+
+                                library.set(key, name);
+                            });
+
+                            return library;
+                        })
+                        .catch(error => {
+                            console.error(error);
+                            return library;
+                        });
                 })
                 .catch(error => {
                     libraryPromise = null;
@@ -109,6 +135,26 @@
     }
 
     function makeIcon(name) {
+        if (fluentLibrary.has(name)) {
+            const data = fluentLibrary.get(name);
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 ${data.width} ${data.height}">
+                ${data.body}
+            </svg>`;
+
+            const icon = document.createElement("img");
+
+            icon.className = "ct-fluent-icon";
+            icon.src = "data:image/svg+xml;charset=utf-8," +
+                encodeURIComponent(svg);
+
+            icon.alt = "";
+            icon.setAttribute("aria-hidden", "true");
+
+            return icon;
+        }
+
         const icon = document.createElement("span");
 
         icon.className = "ct-material-icon";
@@ -207,6 +253,10 @@
         let selected = mapping[target.key] || "";
         let limit = 80;
 
+        let selectedPackage = selected.startsWith("fluent:")
+            ? "fluent"
+            : "material";
+
         const dialog = new frappe.ui.Dialog({
             title: __("Change Icon") + " — " + target.label,
             size: "large",
@@ -263,7 +313,38 @@
         const preview = document.createElement("div");
         preview.className = "ct-icon-preview";
 
-        wrapper.append(search, results, grid, more, preview);
+        const packageSelector = document.createElement("select");
+
+        packageSelector.className = "form-control ct-icon-package";
+
+        [
+            ["material", "Google Material Symbols"],
+            ["fluent", "Fluent UI System Color Icons"]
+        ].forEach(([value, label]) => {
+            const option = document.createElement("option");
+
+            option.value = value;
+            option.textContent = label;
+
+            packageSelector.appendChild(option);
+        });
+
+        packageSelector.value = selectedPackage;
+
+        wrapper.append(
+            packageSelector,
+            search,
+            results,
+            grid,
+            more,
+            preview
+        );
+
+        packageSelector.addEventListener("change", () => {
+            selectedPackage = packageSelector.value;
+            limit = 80;
+            renderGrid();
+        });
 
         function updatePreview() {
             preview.replaceChildren();
@@ -289,7 +370,22 @@
                 .replace(/\s+/g, "_");
 
             const matches = [...library.keys()]
-                .filter(name => name.includes(query))
+                .filter(name => {
+                    const isFluent = name.startsWith("fluent:");
+
+                    if (selectedPackage === "fluent" && !isFluent) {
+                        return false;
+                    }
+
+                    if (selectedPackage === "material" && isFluent) {
+                        return false;
+                    }
+
+                    return name
+                        .replace(/^fluent:/, "")
+                        .replace(/-/g, "_")
+                        .includes(query.replace(/-/g, "_"));
+                })
                 .sort((a, b) => {
                     return Number(b === query) -
                         Number(a === query) ||
@@ -315,7 +411,7 @@
 
                 const label = document.createElement("span");
                 label.className = "ct-icon-name";
-                label.textContent = name;
+                label.textContent = name.replace(/^fluent:/, "");
 
                 button.append(makeIcon(name), label);
 

@@ -194,11 +194,8 @@ html[data-custom-theme]
 
     --bt-outline-bg-active: var(--ct-selected);
 
-    --bt-disabled-bg: var(--ct-button-disabled, var(--surface-gray-1));
 
-    --bt-disabled-fg: var(--ink-gray-4);
 
-    --bt-disabled-border: var(--ct-button-border, var(--ct-border));
 
     --bt-focus: 2px solid var(--ct-primary);
 }
@@ -248,15 +245,7 @@ html[data-custom-theme]
     border-color: var(--ct-button-border, var(--ct-primary));
 }
 
-html[data-custom-theme]
-.btn:is(.btn-primary, .btn-default):not(.es-button):not(.btn-danger):not(.btn-success):not(.btn-warning):is(:disabled, .disabled) {
 
-    background-color: var(--ct-button-disabled, var(--surface-gray-1)) !important;
-
-    border-color: var(--ct-button-border, var(--ct-border)) !important;
-
-    color: var(--ink-gray-4) !important;
-}
 
 /* 7. Inputs and filters */
 
@@ -372,10 +361,7 @@ html[data-custom-theme] .dropdown-item:hover {
 
 /* 12. Form tabs */
 
-html[data-custom-theme] .form-tabs-list
-.form-tabs .nav-item .nav-link {
-    color: var(--ct-tab-text, var(--ct-text)) !important;
-}
+
 
 html[data-custom-theme] .form-tabs-list
 .form-tabs .nav-item .nav-link:hover {
@@ -386,8 +372,7 @@ html[data-custom-theme] .form-tabs-list
 .form-tabs .nav-item .nav-link.active {
     color: var(--ct-active-tab-text, var(--ct-primary)) !important;
 
-    border-bottom-color:
-        var(--ct-active-tab-underline, var(--ct-primary)) !important;
+    
 }
 
 /* 13. Smooth interactions */
@@ -445,6 +430,20 @@ html[data-custom-theme][style*="--ct-list-header-bg:"]
     background-color: var(--ct-list-header-bg);
 }
 
+/* Right-side header inherits the header background */
+html[data-custom-theme][style*="--ct-list-header-bg:"]
+.list-row-head .level-right {
+    background-color: inherit !important;
+}
+
+/* Right-side row inherits normal, hover and selected backgrounds */
+html[data-custom-theme]
+.list-row-container .list-row:not(.list-row-head) .level-right {
+    background-color: inherit !important;
+    border-left-color: transparent;
+    box-shadow: none !important;
+}
+
 /* Table header text */
 html[data-custom-theme][style*="--ct-list-header-text:"]
 .list-row-head {
@@ -459,24 +458,12 @@ html[data-custom-theme][style*="--ct-list-header-text:"]
 }
 
 /* Table row background */
-html[data-custom-theme][style*="--ct-list-row-bg:"]
-.list-row-container .list-row:not(.list-row-head) {
-    background-color: var(--ct-list-row-bg);
-}
+
 
 /* Table row text */
-html[data-custom-theme][style*="--ct-list-row-text:"]
-.list-row-container .list-row:not(.list-row-head) {
-    color: var(--ct-list-row-text);
-    --text-color: var(--ct-list-row-text);
-    --text-muted: var(--ct-list-row-text);
-}
 
-html[data-custom-theme][style*="--ct-list-row-text:"]
-.list-row:not(.list-row-head)
-:is(.list-row-col, .list-subject a, .text-muted) {
-    color: var(--ct-list-row-text);
-}
+
+
 
 /* Table borders */
 html[data-custom-theme][style*="--ct-list-border:"]
@@ -493,32 +480,7 @@ html[data-custom-theme][style*="--ct-list-hover:"]
 }
 
 /* Row selection */
-html[data-custom-theme][style*="--ct-list-selected:"]
-.list-row-container:has(.list-row-checkbox:checked)
-.list-row:not(.list-row-head) {
-    background-color: var(--ct-list-selected);
-}
 
-/* Dropdown value */
-html[data-custom-theme][style*="--ct-dropdown-text:"]
-:is(.standard-filter-section, .filter-area)
-:is(.awesomplete > ul > li, .dropdown-item, select option) {
-    color: var(--ct-dropdown-text);
-}
-
-/* Dropdown highlight */
-html[data-custom-theme][style*="--ct-dropdown-highlight:"]
-:is(.standard-filter-section, .filter-area)
-.awesomplete {
-    --awesomplete-hover-bg: var(--ct-dropdown-highlight);
-}
-
-html[data-custom-theme][style*="--ct-dropdown-highlight:"]
-:is(.standard-filter-section, .filter-area)
-:is(.awesomplete > ul > li, .dropdown-item)
-:is(:hover, [aria-selected="true"], .active) {
-    background-color: var(--ct-dropdown-highlight);
-}
 
 
 /* 16. Form Settings */
@@ -530,32 +492,21 @@ html[data-custom-theme][style*="--ct-field-text:"]
 }
 
 /* Field border colour */
-html[data-custom-theme][style*="--ct-field-border:"]
-.form-layout .frappe-control:not(.has-error)
-.form-control:not([aria-invalid="true"]) {
-    border-color: var(--ct-field-border);
+html[data-custom-theme]
+:is(.form-layout, .modal-body)
+.frappe-control:not(.has-error)
+:is(input.form-control, select.form-control, textarea.form-control):not(:disabled):not([readonly]):not([aria-invalid="true"]) {
+    border: 1px solid var(--ct-field-border, var(--ct-border)) !important;
 }
 
-/* Section background colour */
-html[data-custom-theme][style*="--ct-section-bg:"]
-.form-layout :is(.form-section, .section-head, .section-body) {
-    background-color: var(--ct-section-bg);
-}
 
-/* Mandatory field background */
-html[data-custom-theme][style*="--ct-mandatory-bg:"]
-.form-layout
-.frappe-control:has(.control-label.reqd):not(.has-error)
-.form-control:not(:disabled):not([readonly]):not([aria-invalid="true"]) {
-    background-color: var(--ct-mandatory-bg);
-}
 
-/* Read-only field background */
-html[data-custom-theme][style*="--ct-readonly-bg:"]
-.form-layout
-:is(.form-control[readonly], .form-control:disabled, .control-value, .like-disabled-input) {
-    background-color: var(--ct-readonly-bg);
-}
+
+
+
+
+
+
 
 
 /* 17. Professional Panel Settings */
@@ -884,3 +835,269 @@ html[data-custom-theme] .form-footer .new-timeline::before {
     border-left-color:
         var(--ct-comment-border, var(--ct-border)) !important;
 }
+
+/* BEGIN: Report View & Standard Report Settings */
+
+/* Report page background */
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report)
+:is(.layout-main-section, .report-wrapper, .frappe-list, .result) {
+    background-color: var(--ct-background) !important;
+    color: var(--ct-text);
+}
+
+/* DataTable theme variables */
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable {
+    --dt-primary-color: var(--ct-primary);
+    --dt-header-cell-bg: var(--ct-list-header-bg, var(--ct-card));
+    --dt-border-color: var(--ct-list-border, var(--ct-border));
+    --dt-light-bg: var(--ct-list-hover, var(--ct-hover));
+
+    background-color: var(--ct-background) !important;
+    color: var(--dt-text-color);
+}
+
+/* Table row background and text */
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable .dt-scrollable .dt-cell {
+    border-color: var(--dt-border-color) !important;
+}
+
+/* Table header */
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable .dt-header .dt-row-header,
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable .dt-header .dt-cell--header,
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable .dt-header .dt-cell--header .dt-cell__content {
+    background-color: var(--dt-header-cell-bg) !important;
+    color: var(--ct-list-header-text, var(--ct-text)) !important;
+    border-color: var(--dt-border-color) !important;
+}
+
+/* Table row hover */
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable .dt-scrollable .dt-row:hover .dt-cell {
+    background-color: var(--ct-list-hover, var(--ct-hover)) !important;
+}
+
+/* Focused cell */
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable .dt-cell--focus .dt-cell__content {
+    border-color: var(--ct-primary) !important;
+}
+
+/* Report filter area */
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report) .page-form {
+    background-color: var(--ct-background);
+    color: var(--ct-filter-text, var(--ct-text));
+}
+
+/* Report filter fields */
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report)
+.page-form .form-control,
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable .dt-row-filter .dt-filter.dt-input {
+    background-color: var(--ct-filter-bg, var(--ct-input)) !important;
+    color: var(--ct-filter-text, var(--ct-text)) !important;
+    border: 1px solid var(--ct-list-border, var(--ct-border));
+}
+
+/* Report inline filter row */
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable .dt-row-filter .dt-cell {
+    background-color: var(--ct-filter-bg, var(--ct-input));
+    border-color: var(--dt-border-color);
+}
+
+/* Report dropdowns */
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable .dt-dropdown__list {
+    background-color: var(--ct-card);
+    border-color: var(--ct-border);
+}
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable .dt-dropdown__list-item {
+}
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable .dt-dropdown__list-item:hover {
+    background-color: var(--ct-dropdown-highlight, var(--ct-hover));
+}
+
+/* Report summary and footer */
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report)
+:is(.report-summary, .report-footer, .tree-footer) {
+    background-color: var(--ct-background);
+    color: var(--ct-text);
+    border-color: var(--ct-border);
+}
+
+/* No data message */
+
+html[data-custom-theme]
+:is(.report-view, #page-query-report, .report-wrapper)
+:is(.no-data-message, .no-result) {
+    color: var(--ct-text);
+}
+
+/* END: Report View & Standard Report Settings */
+
+/* BEGIN: Centralized Global Dropdown Theme */
+
+/* Native dropdown text variables */
+
+
+/* Native dropdown highlight variables */
+html[data-custom-theme][style*="--ct-dropdown-highlight:"]
+:is(.es-menu, .dropdown-menu, .awesomplete, [role="listbox"]) {
+    --surface-alpha-gray-2: var(--ct-dropdown-highlight);
+    --surface-gray-2: var(--ct-dropdown-highlight);
+    --surface-gray-3: var(--ct-dropdown-highlight);
+    --surface-gray-4: var(--ct-dropdown-highlight);
+    --highlight-color: var(--ct-dropdown-highlight);
+    --awesomplete-hover-bg: var(--ct-dropdown-highlight);
+}
+
+/* Global dropdown option text */
+
+
+/* Global dropdown highlight */
+html[data-custom-theme][style*="--ct-dropdown-highlight:"]
+:is(
+    .es-menu__item,
+    .dropdown-item,
+    .dropdown-menu a,
+    .awesomplete > ul > li,
+    [role="option"],
+    [role="menuitem"],
+    [role="menuitemradio"],
+    [role="menuitemcheckbox"],
+    .dt-dropdown__list-item
+):not([data-theme="red"]):not([data-disabled]):not([aria-disabled="true"]):not(.disabled):not(.text-danger):not(:disabled):is(
+    :hover,
+    :focus-visible,
+    .active,
+    [data-highlighted],
+    [data-state="checked"],
+    [data-state="open"],
+    [aria-selected="true"],
+    [aria-checked="true"]
+) {
+    background-color: var(--ct-dropdown-highlight) !important;
+}
+
+/* Dropdown labels and icons */
+
+
+/* Native select options */
+html[data-custom-theme][style*="--ct-dropdown-highlight:"]
+select option:checked {
+    background-color: var(--ct-dropdown-highlight);
+}
+
+/* END: Centralized Global Dropdown Theme */
+
+
+/* BEGIN: Global Icon Colour */
+
+html[data-custom-theme][style*="--ct-panel-icon:"]
+:is(
+    svg.icon,
+    svg.es-icon,
+    .icon,
+    .es-icon,
+    .button-icon,
+    .sidebar-item-icon,
+    .dock-item-icon,
+    .desktop-icon svg,
+    .ct-material-icon,
+    .ct-menu-symbol,
+    .material-symbols-outlined,
+    .material-icons,
+    .fa,
+    .octicon
+):not(:is(
+    .text-danger,
+    .text-success,
+    .text-warning,
+    .indicator,
+    .indicator-pill,
+    .text-danger *,
+    .text-success *,
+    .text-warning *,
+    .indicator *,
+    .indicator-pill *,
+    [data-theme="red"] *,
+    [aria-disabled="true"] *,
+    button:disabled *
+)) {
+    color: var(--ct-panel-icon) !important;
+    --icon-stroke: var(--ct-panel-icon) !important;
+}
+
+/* END: Global Icon Colour */
+
+
+/* BEGIN: Global Icon Size */
+
+html[data-custom-theme][style*="--ct-icon-size:"]
+:is(
+    svg.icon,
+    svg.es-icon,
+    .sidebar-item-icon svg,
+    .dock-item-icon svg,
+    .desktop-icon svg,
+    .button-icon svg
+) {
+    width: var(--ct-icon-size) !important;
+    height: var(--ct-icon-size) !important;
+    flex-shrink: 0;
+}
+
+html[data-custom-theme][style*="--ct-icon-size:"]
+:is(
+    .ct-material-icon,
+    .ct-menu-symbol,
+    .material-symbols-outlined,
+    .material-icons,
+    .fa,
+    .octicon:not(svg),
+    i.icon,
+    span.icon:not(:has(svg))
+):not(.ct-icon-option *) {
+    font-size: var(--ct-icon-size) !important;
+}
+
+/* END: Global Icon Size */

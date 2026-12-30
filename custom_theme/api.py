@@ -42,7 +42,6 @@ def get_available_themes():
     fields = [
         "theme_name",
         "theme_code",
-        "description",
         "base_theme",
         "font_family",
         "font_size",
@@ -142,22 +141,37 @@ def save_menu_icon(theme, menu_key, icon_name=None):
         frappe.throw(_("Invalid icon configuration."))
 
     if icon_name:
-        library = (
-            Path(__file__).parent
-            / "public"
-            / "fonts"
-            / "material_symbols"
-            / "material_symbols_outlined.codepoints"
-        )
+        if not isinstance(icon_name, str):
+            frappe.throw(_("Invalid icon name."))
 
-        valid_icons = {
-            line.split()[0]
-            for line in library.read_text().splitlines()
-            if len(line.split()) == 2
-        }
+        public = Path(__file__).parent / "public"
 
-        if icon_name not in valid_icons:
-            frappe.throw(_("Invalid Material Symbol."))
+        if icon_name.startswith("fluent:"):
+            library = (
+                public / "icons" / "fluent_color" / "icons.json"
+            )
+
+            valid_icons = json.loads(
+                library.read_text(encoding="utf-8")
+            ).get("icons", {})
+
+            if icon_name.removeprefix("fluent:") not in valid_icons:
+                frappe.throw(_("Invalid Fluent Color Icon."))
+
+        else:
+            library = (
+                public / "fonts" / "material_symbols"
+                / "material_symbols_outlined.codepoints"
+            )
+
+            valid_icons = {
+                line.split()[0]
+                for line in library.read_text().splitlines()
+                if len(line.split()) == 2
+            }
+
+            if icon_name not in valid_icons:
+                frappe.throw(_("Invalid Material Symbol."))
 
         mapping[menu_key] = icon_name
 

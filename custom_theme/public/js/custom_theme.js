@@ -20,7 +20,6 @@
         button_text_color: "--ct-button-text",
         button_border_color: "--ct-button-border",
         button_hover_color: "--ct-button-hover",
-        button_disabled_color: "--ct-button-disabled"
     };
 
     const allowedFonts = ["Inter", "Arial", "Roboto", "Poppins", "Open Sans", "Verdana", "Georgia", "Tahoma", "Times New Roman"];
@@ -50,24 +49,15 @@
     "filter_text_color": "--ct-filter-text",
     "table_header_color": "--ct-list-header-bg",
     "table_header_text_color": "--ct-list-header-text",
-    "table_row_color": "--ct-list-row-bg",
-    "table_row_text_color": "--ct-list-row-text",
     "table_border_color": "--ct-list-border",
     "table_row_hover_color": "--ct-list-hover",
-    "table_row_selection_color": "--ct-list-selected",
-    "dropdown_value_color": "--ct-dropdown-text",
     "dropdown_highlight_color": "--ct-dropdown-highlight"
 };
 
     const formColorMap = {
     "field_text_color": "--ct-field-text",
     "field_border_color": "--ct-field-border",
-    "form_background": "--ct-section-bg",
-    "readonly_field_color": "--ct-readonly-bg",
-    "mandatory_field_color": "--ct-mandatory-bg",
-    "tab_text_color": "--ct-tab-text",
     "active_tab_text_color": "--ct-active-tab-text",
-    "active_tab_underline_color": "--ct-active-tab-underline",
     "timeline_background_color": "--ct-timeline-bg",
     "timeline_text_color": "--ct-timeline-text",
     "comment_background_color": "--ct-comment-bg",
@@ -119,7 +109,7 @@
         const resolved = { ...theme };
 
         for (const [field, variable] of Object.entries(nativeColorMap)) {
-            if (validColor(theme[field])) {
+            if (field !== "border_color" && field !== "background_color" && validColor(theme[field])) {
                 continue;
             }
 
@@ -159,6 +149,42 @@
             : "#ffffff";
     }
 
+    let originalNativeTheme = null;
+
+    function applyBaseTheme(theme) {
+        const mode = String(theme.base_theme || "")
+            .trim().toLowerCase();
+
+        if (!["light", "dark"].includes(mode)) {
+            return;
+        }
+
+        originalNativeTheme = {
+            mode: root.getAttribute("data-theme-mode"),
+            theme: root.getAttribute("data-theme")
+        };
+
+        root.setAttribute("data-theme-mode", mode);
+        frappe.ui.set_theme(mode);
+    }
+
+    function restoreNativeTheme() {
+        if (!originalNativeTheme) return;
+
+        const previous = originalNativeTheme;
+        originalNativeTheme = null;
+
+        if (previous.mode === null) {
+            root.removeAttribute("data-theme-mode");
+        } else {
+            root.setAttribute("data-theme-mode", previous.mode);
+        }
+
+        frappe.ui.set_theme(
+            previous.mode ? undefined : previous.theme
+        );
+    }
+
     window.custom_theme = {
         async getThemes() {
             const response = await frappe.call({
@@ -183,6 +209,7 @@
             root.style.removeProperty("--ct-navbar-text");
             root.style.removeProperty("--ct-sidebar-text");
             root.style.removeProperty("--ct-color-scheme");
+            restoreNativeTheme();
         },
 
         validate(theme) {
@@ -212,6 +239,8 @@
 
             this.validate(theme);
             this.clear();
+
+            applyBaseTheme(theme);
 
             theme = resolveThemeColors(theme);
 

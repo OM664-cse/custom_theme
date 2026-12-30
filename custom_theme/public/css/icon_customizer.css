@@ -99,3 +99,30 @@
     font-size: 12px;
     color: var(--text-muted);
 }
+
+
+/* BEGIN: Fluent Color Icons */
+
+.ct-icon-package {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.ct-fluent-icon {
+    display: inline-block;
+    width: var(--ct-icon-size, 24px);
+    height: var(--ct-icon-size, 24px);
+    object-fit: contain;
+    vertical-align: middle;
+    flex-shrink: 0;
+    filter: none !important;
+    pointer-events: none;
+}
+
+.ct-icon-option .ct-fluent-icon,
+.ct-icon-preview .ct-fluent-icon {
+    width: 32px !important;
+    height: 32px !important;
+}
+
+/* END: Fluent Color Icons */

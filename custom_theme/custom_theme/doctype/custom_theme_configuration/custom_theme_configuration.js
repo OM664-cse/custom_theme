@@ -3,6 +3,8 @@
 
 frappe.ui.form.on("Custom Theme Configuration", {
     refresh(frm) {
+        frm.set_df_property("theme_code", "hidden", 0);
+        frm.refresh_field("theme_code");
         set_default_color_options(frm);
     }
 });

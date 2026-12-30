@@ -10,7 +10,6 @@
   "theme_details",
   "theme_name",
   "theme_code",
-  "description",
   "column_break_details",
   "enabled",
   "base_theme",
@@ -19,44 +18,32 @@
   "font_size",
   "general_settings_column",
   "text_color",
-  "border_color",
   "list_view_settings",
   "filter_background",
   "filter_text_color",
   "table_header_color",
   "table_header_text_color",
-  "table_row_color",
-  "table_row_text_color",
   "list_view_settings_column",
   "table_border_color",
   "table_row_hover_color",
-  "table_row_selection_color",
-  "dropdown_value_color",
   "dropdown_highlight_color",
   "form_settings",
   "input_background",
   "field_text_color",
   "field_border_color",
-  "tab_text_color",
   "active_tab_text_color",
+  "form_settings_column",
   "timeline_background_color",
   "timeline_text_color",
-  "form_settings_column",
-  "form_background",
-  "readonly_field_color",
-  "mandatory_field_color",
-  "active_tab_underline_color",
   "comment_background_color",
   "comment_border_color",
   "button_settings",
   "primary_button_color",
   "button_text_color",
-  "button_border_color",
   "button_settings_column",
+  "button_border_color",
   "button_hover_color",
-  "button_disabled_color",
   "panel_desktop_settings",
-  "background_color",
   "sidebar_color",
   "sidebar_text_color",
   "navbar_color",
@@ -100,11 +87,6 @@
    "label": "Theme Code",
    "reqd": 1,
    "unique": 1
-  },
-  {
-   "fieldname": "description",
-   "fieldtype": "Small Text",
-   "label": "Description"
   },
   {
    "fieldname": "column_break_details",
@@ -153,14 +135,7 @@
   {
    "fieldname": "text_color",
    "fieldtype": "Color",
-   "label": "Text Colour",
-   "reqd": 0,
-   "hidden": 0
-  },
-  {
-   "fieldname": "border_color",
-   "fieldtype": "Color",
-   "label": "Border Colour",
+   "label": "Label Text Colour",
    "reqd": 0,
    "hidden": 0
   },
@@ -202,28 +177,13 @@
    "hidden": 0
   },
   {
-   "fieldname": "table_row_color",
-   "fieldtype": "Color",
-   "label": "Table Row Background",
-   "reqd": 0,
-   "description": "Leave blank to use the base theme color.",
-   "hidden": 0
-  },
-  {
-   "fieldname": "table_row_text_color",
-   "fieldtype": "Color",
-   "label": "Table Row Text Colour",
-   "reqd": 0,
-   "hidden": 0
-  },
-  {
    "fieldname": "list_view_settings_column",
    "fieldtype": "Column Break"
   },
   {
    "fieldname": "table_border_color",
    "fieldtype": "Color",
-   "label": "Table Border Colour",
+   "label": "Row Border Colour",
    "reqd": 0,
    "hidden": 0
   },
@@ -233,20 +193,6 @@
    "label": "Row Hover Colour",
    "reqd": 0,
    "description": "Leave blank to use the base theme color.",
-   "hidden": 0
-  },
-  {
-   "fieldname": "table_row_selection_color",
-   "fieldtype": "Color",
-   "label": "Row Selection Colour",
-   "reqd": 0,
-   "hidden": 0
-  },
-  {
-   "fieldname": "dropdown_value_color",
-   "fieldtype": "Color",
-   "label": "Dropdown Value Colour",
-   "reqd": 0,
    "hidden": 0
   },
   {
@@ -283,14 +229,6 @@
    "hidden": 0
   },
   {
-   "fieldname": "tab_text_color",
-   "fieldtype": "Color",
-   "label": "Tab Text Colour",
-   "reqd": 0,
-   "hidden": 0,
-   "description": "Leave blank to use the theme colour."
-  },
-  {
    "fieldname": "active_tab_text_color",
    "fieldtype": "Color",
    "label": "Active Tab Text Colour",
@@ -317,36 +255,6 @@
   {
    "fieldname": "form_settings_column",
    "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "form_background",
-   "fieldtype": "Color",
-   "label": "Section Background Colour",
-   "reqd": 0,
-   "description": "Leave blank to use the base theme color.",
-   "hidden": 0
-  },
-  {
-   "fieldname": "readonly_field_color",
-   "fieldtype": "Color",
-   "label": "Read-only Field Colour",
-   "reqd": 0,
-   "hidden": 0
-  },
-  {
-   "fieldname": "mandatory_field_color",
-   "fieldtype": "Color",
-   "label": "Mandatory Field Colour",
-   "reqd": 0,
-   "hidden": 0
-  },
-  {
-   "fieldname": "active_tab_underline_color",
-   "fieldtype": "Color",
-   "label": "Active Tab Underline Colour",
-   "reqd": 0,
-   "hidden": 0,
-   "description": "Leave blank to use the theme colour."
   },
   {
    "fieldname": "comment_background_color",
@@ -405,23 +313,9 @@
    "hidden": 0
   },
   {
-   "fieldname": "button_disabled_color",
-   "fieldtype": "Color",
-   "label": "Button Disabled Colour",
-   "reqd": 0,
-   "hidden": 0
-  },
-  {
    "fieldname": "panel_desktop_settings",
    "fieldtype": "Section Break",
    "label": "Panel & Desktop Settings"
-  },
-  {
-   "fieldname": "background_color",
-   "fieldtype": "Color",
-   "label": "Desktop Background Colour",
-   "reqd": 0,
-   "hidden": 0
   },
   {
    "fieldname": "sidebar_color",

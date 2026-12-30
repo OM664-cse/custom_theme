@@ -134,7 +134,23 @@
         return null;
     }
 
+    function isCustomLogo(name) {
+        return typeof name === "string" &&
+            /^upload:\/files\/[a-zA-Z0-9_-]+\.png$/.test(name);
+    }
+
     function makeIcon(name) {
+        if (isCustomLogo(name)) {
+            const icon = document.createElement("img");
+
+            icon.className = "ct-custom-logo";
+            icon.src = name.slice("upload:".length);
+            icon.alt = "";
+            icon.setAttribute("aria-hidden", "true");
+
+            return icon;
+        }
+
         if (fluentLibrary.has(name)) {
             const data = fluentLibrary.get(name);
 
@@ -179,7 +195,7 @@
             const target = getTarget(element);
             const name = target && mapping[target.key];
 
-            if (!name || !library.has(name)) {
+            if (!name || (!library.has(name) && !isCustomLogo(name))) {
                 restoreIcon(element);
                 return;
             }
@@ -244,6 +260,118 @@
             message: name ? __("Icon updated") : __("Icon reset"),
             indicator: "green"
         });
+    }
+
+
+    function uploadCustomLogo(target) {
+        const theme = activeTheme;
+
+        const dialog = new frappe.ui.Dialog({
+            title: __("Upload Custom Logo") + " — " + target.label,
+            fields: [
+                {
+                    fieldname: "logo_picker",
+                    fieldtype: "HTML"
+                }
+            ],
+            primary_action_label: __("Apply Logo"),
+
+            async primary_action() {
+                const file = input.files[0];
+
+                if (!file) {
+                    frappe.msgprint(__("Please select a logo."));
+                    return;
+                }
+
+                if (theme !== activeTheme) {
+                    dialog.hide();
+                    return;
+                }
+
+                if (file.size > 2 * 1024 * 1024) {
+                    frappe.msgprint(__("Logo must be below 2 MB."));
+                    return;
+                }
+
+                dialog.get_primary_btn().prop("disabled", true);
+
+                try {
+                    const content = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result);
+                        reader.onerror = reject;
+                        reader.readAsDataURL(file);
+                    });
+
+                    const response = await frappe.call({
+                        method: "custom_theme.api.upload_menu_logo",
+                        type: "POST",
+                        args: {
+                            theme,
+                            menu_key: target.key,
+                            content
+                        }
+                    });
+
+                    if (theme === activeTheme) {
+                        mapping = response.message || {};
+                        renderIcons();
+                    }
+
+                    dialog.hide();
+
+                    frappe.show_alert({
+                        message: __("Custom logo updated"),
+                        indicator: "green"
+                    });
+                } finally {
+                    dialog.get_primary_btn().prop("disabled", false);
+                }
+            }
+        });
+
+        const wrapper =
+            dialog.fields_dict.logo_picker.$wrapper[0];
+
+        const input = document.createElement("input");
+
+        input.type = "file";
+        input.accept = "image/png,image/jpeg,image/webp";
+        input.className = "form-control";
+
+        const preview = document.createElement("div");
+        preview.className = "ct-upload-preview";
+
+        const image = document.createElement("img");
+        image.alt = "Logo preview";
+        image.hidden = true;
+
+        const help = document.createElement("small");
+        help.textContent = "PNG, JPG, JPEG, WebP — Max 2 MB";
+
+        preview.appendChild(image);
+        wrapper.append(input, preview, help);
+
+        input.addEventListener("change", () => {
+            const file = input.files[0];
+
+            image.hidden = true;
+            image.removeAttribute("src");
+
+            if (!file || file.size > 2 * 1024 * 1024) return;
+
+            const reader = new FileReader();
+
+            reader.onload = () => {
+                image.src = reader.result;
+                image.hidden = false;
+            };
+
+            reader.readAsDataURL(file);
+        });
+
+        dialog.show();
     }
 
     async function openPicker(target) {
@@ -489,7 +617,15 @@
             saveIcon(target, null).catch(console.error);
         };
 
-        contextMenu.append(change, reset);
+        const upload = document.createElement("button");
+        upload.textContent = __("Upload Custom Logo");
+
+        upload.onclick = () => {
+            closeContextMenu();
+            uploadCustomLogo(target);
+        };
+
+        contextMenu.append(change, upload, reset);
         document.body.appendChild(contextMenu);
 
         contextMenu.style.left = Math.max(

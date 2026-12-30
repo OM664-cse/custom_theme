@@ -47,6 +47,7 @@
     const listColorMap = {
     "filter_background": "--ct-filter-bg",
     "filter_text_color": "--ct-filter-text",
+    "filter_border_color": "--ct-filter-border",
     "table_header_color": "--ct-list-header-bg",
     "table_header_text_color": "--ct-list-header-text",
     "table_border_color": "--ct-list-border",

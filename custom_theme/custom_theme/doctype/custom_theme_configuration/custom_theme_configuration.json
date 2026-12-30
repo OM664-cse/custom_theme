@@ -21,9 +21,10 @@
   "list_view_settings",
   "filter_background",
   "filter_text_color",
+  "filter_border_color",
   "table_header_color",
-  "table_header_text_color",
   "list_view_settings_column",
+  "table_header_text_color",
   "table_border_color",
   "table_row_hover_color",
   "dropdown_highlight_color",
@@ -114,10 +115,9 @@
   },
   {
    "fieldname": "font_family",
-   "fieldtype": "Select",
+   "fieldtype": "Autocomplete",
    "label": "Font Family",
-   "description": "Select your preferred font family.",
-   "options": "Default\nInter\nArial\nRoboto\nPoppins\nOpen Sans\nVerdana\nGeorgia\nTahoma\nTimes New Roman",
+   "description": "Search and select your preferred font family.",
    "default": "Default"
   },
   {
@@ -161,6 +161,14 @@
    "hidden": 0
   },
   {
+   "fieldname": "filter_border_color",
+   "fieldtype": "Color",
+   "label": "Filter Border Colour",
+   "reqd": 0,
+   "hidden": 0,
+   "description": "Leave blank to use the default filter border."
+  },
+  {
    "fieldname": "table_header_color",
    "fieldtype": "Color",
    "label": "Table Header Background",
@@ -169,16 +177,16 @@
    "hidden": 0
   },
   {
+   "fieldname": "list_view_settings_column",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "table_header_text_color",
    "fieldtype": "Color",
    "label": "Table Header Text Colour",
    "reqd": 0,
    "description": "Leave blank to use the base theme color.",
    "hidden": 0
-  },
-  {
-   "fieldname": "list_view_settings_column",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "table_border_color",
@@ -237,6 +245,10 @@
    "description": "Leave blank to use the theme colour."
   },
   {
+   "fieldname": "form_settings_column",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "timeline_background_color",
    "fieldtype": "Color",
    "label": "Timeline Background Colour",
@@ -251,10 +263,6 @@
    "reqd": 0,
    "hidden": 0,
    "description": "Leave blank to use the theme colour."
-  },
-  {
-   "fieldname": "form_settings_column",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "comment_background_color",
@@ -294,15 +302,15 @@
    "hidden": 0
   },
   {
+   "fieldname": "button_settings_column",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "button_border_color",
    "fieldtype": "Color",
    "label": "Button Border Colour",
    "reqd": 0,
    "hidden": 0
-  },
-  {
-   "fieldname": "button_settings_column",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "button_hover_color",

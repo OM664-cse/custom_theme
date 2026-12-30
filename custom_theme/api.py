@@ -182,3 +182,92 @@ def save_menu_icon(theme, menu_key, icon_name=None):
     doc.save()
 
     return mapping
+
+
+@frappe.whitelist(methods=["POST"])
+def upload_menu_logo(theme, menu_key, content):
+    import base64
+    import json
+    import re
+    import uuid
+
+    from io import BytesIO
+    from PIL import Image
+    from frappe.utils.file_manager import save_file
+
+    get_current_user()
+
+    if theme == "default" or theme != get_theme_preference():
+        frappe.throw(_("Please apply a custom theme first."))
+
+    if not isinstance(menu_key, str) or not menu_key.strip():
+        frappe.throw(_("Invalid menu."))
+
+    if len(menu_key) > 500:
+        frappe.throw(_("Invalid menu key."))
+
+    doc = frappe.get_doc("Custom Theme Configuration", theme)
+    doc.check_permission("write")
+
+    if not doc.enabled:
+        frappe.throw(_("This theme is disabled."))
+
+    mapping = json.loads(doc.menu_icon_configuration or "{}")
+
+    if not isinstance(mapping, dict):
+        frappe.throw(_("Invalid icon configuration."))
+
+    if not isinstance(content, str) or len(content) > 2800000:
+        frappe.throw(_("Invalid or oversized logo."))
+
+    match = re.fullmatch(
+        r"data:image/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)",
+        content
+    )
+
+    if not match:
+        frappe.throw(_("Only PNG, JPG and WebP are supported."))
+
+    try:
+        raw = base64.b64decode(match.group(2), validate=True)
+
+        if len(raw) > 2 * 1024 * 1024:
+            raise ValueError("File too large")
+
+        with Image.open(BytesIO(raw)) as image:
+            if image.format not in {"PNG", "JPEG", "WEBP"}:
+                raise ValueError("Unsupported image")
+
+            if image.width * image.height > 16000000:
+                raise ValueError("Image dimensions too large")
+
+            image.load()
+            image = image.convert("RGBA")
+            image.thumbnail((512, 512))
+
+            output = BytesIO()
+            image.save(output, format="PNG")
+
+    except Exception:
+        frappe.throw(_("Invalid or unsupported logo image."))
+
+    file_doc = save_file(
+        "ct-logo-" + uuid.uuid4().hex + ".png",
+        output.getvalue(),
+        doc.doctype,
+        doc.name,
+        is_private=0
+    )
+
+    if not re.fullmatch(
+        r"/files/[a-zA-Z0-9_-]+\.png",
+        file_doc.file_url or ""
+    ):
+        frappe.throw(_("Invalid logo file URL."))
+
+    mapping[menu_key] = "upload:" + file_doc.file_url
+
+    doc.menu_icon_configuration = json.dumps(mapping)
+    doc.save()
+
+    return mapping

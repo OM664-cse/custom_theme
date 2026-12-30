@@ -1101,3 +1101,209 @@ html[data-custom-theme][style*="--ct-icon-size:"]
 }
 
 /* END: Global Icon Size */
+
+
+
+/* BEGIN: Dynamic Child Table Settings */
+
+/* Child Table Header Background */
+
+html[data-custom-theme][style*="--ct-list-header-bg:"]
+.form-grid .grid-heading-row,
+
+html[data-custom-theme][style*="--ct-list-header-bg:"]
+.form-grid .grid-heading-row
+:is(.grid-row, .data-row, .grid-static-col, .row-index) {
+    background-color: var(--ct-list-header-bg) !important;
+}
+
+/* Child Table Header Text */
+
+html[data-custom-theme][style*="--ct-list-header-text:"]
+.form-grid .grid-heading-row {
+    color: var(--ct-list-header-text) !important;
+    --text-color: var(--ct-list-header-text);
+    --text-muted: var(--ct-list-header-text);
+}
+
+html[data-custom-theme][style*="--ct-list-header-text:"]
+.form-grid .grid-heading-row
+:is(.grid-static-col, .static-area, .row-index, .text-muted, a) {
+    color: var(--ct-list-header-text) !important;
+}
+
+/* Child Table Borders */
+
+html[data-custom-theme][style*="--ct-list-border:"]
+.form-grid:not(.error) {
+    border-color: var(--ct-list-border) !important;
+    --border-color: var(--ct-list-border);
+    --table-border-color: var(--ct-list-border);
+}
+
+html[data-custom-theme][style*="--ct-list-border:"]
+.form-grid
+:is(.grid-heading-row, .grid-row, .data-row, .grid-static-col)
+:not(:is(.error, .invalid, .has-error)) {
+    border-color: var(--ct-list-border) !important;
+}
+
+/* Child Table Row Hover */
+
+html[data-custom-theme][style*="--ct-list-hover:"]
+.form-grid .grid-body
+.grid-row:not(.grid-row-open)
+.data-row:not(.editable-row):hover,
+
+html[data-custom-theme][style*="--ct-list-hover:"]
+.form-grid .grid-body
+.grid-row:not(.grid-row-open)
+.data-row:not(.editable-row):hover
+:is(.grid-static-col, .row-index) {
+    background-color: var(--ct-list-hover) !important;
+}
+
+/* END: Dynamic Child Table Settings */
+
+
+/* BEGIN: Dynamic Filter Border Colour */
+
+/* List View, Filter Popup and Report Filters */
+
+html[data-custom-theme][style*="--ct-filter-border:"]
+:is(
+    .standard-filter-section,
+    .filter-area,
+    .filter-selector,
+    .filter-popover,
+    .report-view .page-form,
+    #page-query-report .page-form
+)
+.form-control:not(:disabled):not([readonly]):not([aria-invalid="true"]):not(.invalid):not(.error):not(.has-error .form-control) {
+    border: 1px solid var(--ct-filter-border) !important;
+}
+
+/* Filter and Sort Buttons */
+
+html[data-custom-theme][style*="--ct-filter-border:"]
+.list-page-form
+:is(.filter-selector, .sort-selector)
+:is(.btn.btn-default, .es-button):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-invalid="true"]) {
+    border: 1px solid var(--ct-filter-border) !important;
+}
+
+/* Report Inline Filters */
+
+html[data-custom-theme][style*="--ct-filter-border:"]
+:is(.report-view, #page-query-report, .report-wrapper)
+.datatable .dt-row-filter .dt-filter.dt-input:not(:disabled):not([readonly]):not([aria-invalid="true"]) {
+    border: 1px solid var(--ct-filter-border) !important;
+}
+
+/* END: Dynamic Filter Border Colour */
+
+
+/* BEGIN: Dynamic Child Table Buttons */
+
+html[data-custom-theme]
+.grid-field
+:is(.grid-buttons, .grid-custom-buttons, .grid-bulk-actions)
+:is(.es-button, .btn.btn-default, .btn.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-info):not([data-theme="red"]):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
+    background-color: var(--ct-button-bg, var(--ct-primary)) !important;
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+    border: 1px solid var(--ct-button-border, var(--ct-border)) !important;
+
+    --bt-fg: var(--ct-button-text, var(--ct-primary-text));
+    --icon-stroke: currentColor;
+}
+
+html[data-custom-theme]
+.grid-field
+:is(.grid-buttons, .grid-custom-buttons, .grid-bulk-actions)
+:is(.es-button, .btn.btn-default, .btn.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-info):not([data-theme="red"]):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover {
+    background-color: var(--ct-button-hover, var(--ct-primary-hover)) !important;
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+}
+
+html[data-custom-theme]
+.grid-field
+:is(.grid-buttons, .grid-custom-buttons, .grid-bulk-actions)
+:is(.es-button, .btn.btn-default, .btn.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-info):not([data-theme="red"]):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]) :is(.es-button__label, .button-label) {
+    color: inherit !important;
+}
+
+/* END: Dynamic Child Table Buttons */
+
+
+/* BEGIN: Dynamic DocType Button Fields */
+
+html[data-custom-theme]
+.frappe-control[data-fieldtype="Button"]
+button.btn:is(.btn-default, .btn-primary):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
+    background-color: var(--ct-button-bg, var(--ct-primary)) !important;
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+    border: 1px solid var(--ct-button-border, var(--ct-border)) !important;
+    border-radius: var(--ct-radius);
+    --icon-stroke: currentColor;
+}
+
+html[data-custom-theme]
+.frappe-control[data-fieldtype="Button"]
+button.btn:is(.btn-default, .btn-primary):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover {
+    background-color: var(--ct-button-hover, var(--ct-primary-hover)) !important;
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+}
+
+/* END: Dynamic DocType Button Fields */
+
+
+/* BEGIN: Dynamic Onboarding Buttons */
+
+html[data-custom-theme]
+.onboarding-step-content
+.es-button:is(:not([data-theme]), [data-theme="gray"]):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-invalid="true"]) {
+    background-color: var(--ct-button-bg, var(--ct-primary)) !important;
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+    border: 1px solid var(--ct-button-border, var(--ct-border)) !important;
+    --bt-fg: var(--ct-button-text, var(--ct-primary-text));
+    --icon-stroke: currentColor;
+}
+
+html[data-custom-theme]
+.onboarding-step-content
+.es-button:is(:not([data-theme]), [data-theme="gray"]):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-invalid="true"]):hover {
+    background-color: var(--ct-button-hover, var(--ct-primary-hover)) !important;
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+}
+
+/* END: Dynamic Onboarding Buttons */
+
+
+/* BEGIN: Dynamic Dialog Secondary Buttons */
+
+html[data-custom-theme]
+.modal-content
+.btn-modal-secondary:is(:not([data-theme]), [data-theme="gray"]):not(.btn-danger):not(.btn-success):not(.btn-warning):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-invalid="true"]) {
+    background-color: var(--ct-button-bg, var(--ct-primary)) !important;
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+    border: 1px solid var(--ct-button-border, var(--ct-border)) !important;
+    border-radius: var(--ct-radius);
+
+    --bt-fg: var(--ct-button-text, var(--ct-primary-text));
+    --icon-stroke: currentColor;
+}
+
+html[data-custom-theme]
+.modal-content
+.btn-modal-secondary:is(:not([data-theme]), [data-theme="gray"]):not(.btn-danger):not(.btn-success):not(.btn-warning):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-invalid="true"]):hover {
+    background-color: var(--ct-button-hover, var(--ct-primary-hover)) !important;
+    color: var(--ct-button-text, var(--ct-primary-text)) !important;
+}
+
+html[data-custom-theme]
+.modal-content
+.btn-modal-secondary:is(:not([data-theme]), [data-theme="gray"]):not(.btn-danger):not(.btn-success):not(.btn-warning):not(:disabled):not(.disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-invalid="true"]):is(.es-button) .es-button__label {
+    color: inherit !important;
+}
+
+/* END: Dynamic Dialog Secondary Buttons */

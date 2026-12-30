@@ -35,13 +35,13 @@ required_apps = ["erpnext"]
 
 # include js, css files in header of desk.html
 app_include_css = [
-    "/assets/custom_theme/css/custom_theme.css?v=3c43b791441e",
+    "/assets/custom_theme/css/custom_theme.css?v=abc0a8844b3e",
     "/assets/custom_theme/css/material_symbols.css?v=d05d8cbc5b1c",
-    "/assets/custom_theme/css/icon_customizer.css?v=4f4ec61c8f95"
+    "/assets/custom_theme/css/icon_customizer.css?v=16c84203830b"
 ]
 app_include_js = [
-    "/assets/custom_theme/js/icon_customizer.js?v=286a4e0b68d1",
-    "/assets/custom_theme/js/custom_theme.js?v=598b66575764"
+    "/assets/custom_theme/js/icon_customizer.js?v=ef8207d7d433",
+    "/assets/custom_theme/js/custom_theme.js?v=bc496b435ae8"
 ]
 
 # include js, css files in header of web template

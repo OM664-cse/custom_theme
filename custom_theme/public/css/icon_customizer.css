@@ -126,3 +126,42 @@
 }
 
 /* END: Fluent Color Icons */
+
+
+/* BEGIN: Custom Uploaded Logos */
+
+.ct-custom-logo {
+    display: inline-block;
+    width: var(--ct-icon-size, 24px);
+    height: var(--ct-icon-size, 24px);
+    object-fit: contain;
+    vertical-align: middle;
+    flex-shrink: 0;
+    pointer-events: none;
+    filter: none !important;
+}
+
+.ct-icon-preview .ct-custom-logo {
+    width: 32px;
+    height: 32px;
+}
+
+.ct-upload-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    margin: 16px 0;
+    padding: 16px;
+    background: var(--control-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.ct-upload-preview img {
+    max-width: 100%;
+    max-height: 120px;
+    object-fit: contain;
+}
+
+/* END: Custom Uploaded Logos */

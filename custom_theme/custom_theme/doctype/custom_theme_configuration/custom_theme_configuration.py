@@ -13,6 +13,7 @@ class CustomThemeConfiguration(Document):
     def validate(self):
         self.validate_theme_code()
         self.validate_colors()
+        self.validate_font_family()
 
     def validate_theme_code(self):
         theme_code = (self.theme_code or "").strip()
@@ -51,3 +52,37 @@ class CustomThemeConfiguration(Document):
                 )
 
             self.set(field.fieldname, value.lower())
+
+
+    def validate_font_family(self):
+        import json
+        from pathlib import Path
+
+        family = (self.font_family or "Default").strip()
+
+        if family == "Default":
+            self.font_family = family
+            return
+
+        directory = Path(
+            frappe.get_app_path(
+                "custom_theme",
+                "public",
+                "fonts",
+                "google_fonts"
+            )
+        )
+
+        fonts = set()
+
+        for filename in ("catalog.json", "legacy_fonts.json"):
+            fonts.update(json.loads(
+                (directory / filename).read_text(
+                    encoding="utf-8"
+                )
+            ))
+
+        if family not in fonts:
+            frappe.throw(_("Invalid Font Family."))
+
+        self.font_family = family

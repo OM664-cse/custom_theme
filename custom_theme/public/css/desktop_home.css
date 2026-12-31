@@ -256,3 +256,72 @@
 }
 
 /* END: Wallpaper Colour Settings */
+
+
+/* BEGIN: New Year Celebration */
+
+.ct-home-header.ct-new-year .ct-home-welcome {
+    position: relative;
+    isolation: isolate;
+    padding: 24px;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg, #171717, #302615
+    );
+    border: 1px solid #d4af37;
+    box-shadow: 0 8px 30px rgba(0,0,0,.15);
+    overflow: hidden;
+}
+
+.desktop-wrapper.ct-home-active
+.ct-home-header.ct-new-year .ct-home-greeting {
+    color: #f5d77b !important;
+    font-weight: 700;
+    font-size: clamp(26px, 3vw, 44px);
+}
+
+.desktop-wrapper.ct-home-active
+.ct-home-header.ct-new-year .ct-home-user {
+    color: #ffffff !important;
+}
+
+.desktop-wrapper.ct-home-active
+.ct-home-header.ct-new-year .ct-home-message {
+    color: #f3e7c7 !important;
+    max-width: 650px;
+}
+
+.ct-home-header.ct-new-year .ct-home-line {
+    background: #d4af37;
+}
+
+.ct-home-header.ct-new-year .ct-home-welcome::before {
+    content: "";
+    position: absolute;
+    inset: -100px 0 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .45;
+    background-image:
+        radial-gradient(circle, #ffd700 2px, transparent 3px),
+        radial-gradient(circle, #fff1b5 1px, transparent 2px),
+        radial-gradient(circle, #d4af37 2px, transparent 3px);
+    background-size:
+        83px 100px,
+        137px 100px,
+        191px 100px;
+    animation: ct-new-year-confetti 5s linear 2;
+}
+
+@keyframes ct-new-year-confetti {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ct-home-header.ct-new-year .ct-home-welcome::before {
+        animation: none;
+    }
+}
+
+/* END: New Year Celebration */

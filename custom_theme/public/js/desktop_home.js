@@ -2,6 +2,27 @@
 (function () {
     "use strict";
 
+    // BEGIN: New Year Celebration Schedule
+
+    const NEW_YEAR_TEST_MODE = false;
+
+    const START_DATE = new Date(2027, 0, 1, 0, 0, 0);
+    const END_DATE = new Date(2027, 0, 2, 0, 0, 0);
+
+    function getNewYearGreeting(now) {
+        const isActive =
+            now >= START_DATE && now < END_DATE;
+
+        if (!NEW_YEAR_TEST_MODE && !isActive) {
+            return null;
+        }
+
+        return __("Happy New Year") + " "
+            + START_DATE.getFullYear() + "! 🎉";
+    }
+
+    // END: New Year Celebration Schedule
+
     function getGreeting(hour) {
         if (hour < 12) return __("Good Morning");
         if (hour < 17) return __("Good Afternoon");
@@ -20,7 +41,6 @@
         const root = document.documentElement;
 
         const enabled =
-            
             root.hasAttribute("data-ct-wallpaper");
 
         document.querySelectorAll(".desktop-wrapper")
@@ -66,6 +86,12 @@
                 }
 
                 const now = new Date();
+                const newYear = getNewYearGreeting(now);
+
+                header.classList.toggle(
+                    "ct-new-year",
+                    Boolean(newYear)
+                );
 
                 const date = new Intl.DateTimeFormat(
                     undefined,
@@ -79,13 +105,15 @@
 
                 const values = {
                     ".ct-home-greeting":
-                        getGreeting(now.getHours()) + ",",
+                        newYear || getGreeting(now.getHours()) + ",",
 
                     ".ct-home-user":
-                        getFullName() + " 👋",
+                        getFullName() + (newYear ? " ✨" : " 👋"),
 
                     ".ct-home-message":
-                        __("Let's make today productive!"),
+                        newYear
+                            ? __("Wishing you a year filled with success, happiness and new opportunities.")
+                            : __("Let's make today productive!"),
 
                     ".ct-home-date-value": date
                 };

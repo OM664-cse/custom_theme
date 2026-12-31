@@ -306,8 +306,7 @@ html[data-custom-theme] .control-label {
 /* 10. List views and child tables */
 
 html[data-custom-theme] :is(
-    .list-row-head,
-    .grid-heading-row
+    .list-row-head
 ) {
     background-color: var(--ct-selected);
     color: var(--ct-text);
@@ -315,15 +314,13 @@ html[data-custom-theme] :is(
 }
 
 html[data-custom-theme] :is(
-    .list-row,
-    .grid-row
+    .list-row
 ) {
     border-color: var(--ct-border);
 }
 
 html[data-custom-theme] :is(
-    .list-row,
-    .grid-row
+    .list-row
 ):hover {
     background-color: var(--ct-hover);
 }
@@ -1108,59 +1105,59 @@ html[data-custom-theme][style*="--ct-icon-size:"]
 
 /* Child Table Header Background */
 
-html[data-custom-theme][style*="--ct-list-header-bg:"]
+html[data-custom-theme][style*="--ct-child-header-bg:"]
 .form-grid .grid-heading-row,
 
-html[data-custom-theme][style*="--ct-list-header-bg:"]
+html[data-custom-theme][style*="--ct-child-header-bg:"]
 .form-grid .grid-heading-row
 :is(.grid-row, .data-row, .grid-static-col, .row-index) {
-    background-color: var(--ct-list-header-bg) !important;
+    background-color: var(--ct-child-header-bg) !important;
 }
 
 /* Child Table Header Text */
 
-html[data-custom-theme][style*="--ct-list-header-text:"]
+html[data-custom-theme][style*="--ct-child-header-text:"]
 .form-grid .grid-heading-row {
-    color: var(--ct-list-header-text) !important;
-    --text-color: var(--ct-list-header-text);
-    --text-muted: var(--ct-list-header-text);
+    color: var(--ct-child-header-text) !important;
+    --text-color: var(--ct-child-header-text);
+    --text-muted: var(--ct-child-header-text);
 }
 
-html[data-custom-theme][style*="--ct-list-header-text:"]
+html[data-custom-theme][style*="--ct-child-header-text:"]
 .form-grid .grid-heading-row
 :is(.grid-static-col, .static-area, .row-index, .text-muted, a) {
-    color: var(--ct-list-header-text) !important;
+    color: var(--ct-child-header-text) !important;
 }
 
 /* Child Table Borders */
 
-html[data-custom-theme][style*="--ct-list-border:"]
+html[data-custom-theme][style*="--ct-child-border:"]
 .form-grid:not(.error) {
-    border-color: var(--ct-list-border) !important;
-    --border-color: var(--ct-list-border);
-    --table-border-color: var(--ct-list-border);
+    border-color: var(--ct-child-border) !important;
+    --border-color: var(--ct-child-border);
+    --table-border-color: var(--ct-child-border);
 }
 
-html[data-custom-theme][style*="--ct-list-border:"]
+html[data-custom-theme][style*="--ct-child-border:"]
 .form-grid
 :is(.grid-heading-row, .grid-row, .data-row, .grid-static-col)
 :not(:is(.error, .invalid, .has-error)) {
-    border-color: var(--ct-list-border) !important;
+    border-color: var(--ct-child-border) !important;
 }
 
 /* Child Table Row Hover */
 
-html[data-custom-theme][style*="--ct-list-hover:"]
+html[data-custom-theme][style*="--ct-child-hover:"]
 .form-grid .grid-body
 .grid-row:not(.grid-row-open)
 .data-row:not(.editable-row):hover,
 
-html[data-custom-theme][style*="--ct-list-hover:"]
+html[data-custom-theme][style*="--ct-child-hover:"]
 .form-grid .grid-body
 .grid-row:not(.grid-row-open)
 .data-row:not(.editable-row):hover
 :is(.grid-static-col, .row-index) {
-    background-color: var(--ct-list-hover) !important;
+    background-color: var(--ct-child-hover) !important;
 }
 
 /* END: Dynamic Child Table Settings */
@@ -1307,3 +1304,146 @@ html[data-custom-theme]
 }
 
 /* END: Dynamic Dialog Secondary Buttons */
+
+/* BEGIN: Attachment Button Fix */
+
+html[data-custom-theme] :is(
+            .frappe-control[data-fieldtype="Attach"],
+            .frappe-control[data-fieldtype="Attach Image"]
+        ) :is(.btn-attach, [data-action="clear_attachment"]):not(:disabled):not(.disabled):not([aria-disabled="true"]),
+html[data-custom-theme]
+        .file-actions .file-action-buttons > button.btn:not(:disabled):not(.disabled):not([aria-disabled="true"]) {
+    background-color:
+        var(--ct-button-bg, var(--ct-primary)) !important;
+
+    color:
+        var(--ct-button-text, var(--ct-primary-text)) !important;
+
+    border: 1px solid
+        var(--ct-button-border, var(--ct-border)) !important;
+
+    border-radius: var(--ct-radius);
+
+    --icon-stroke: currentColor !important;
+    --bt-fg: currentColor;
+}
+
+html[data-custom-theme] :is(
+            .frappe-control[data-fieldtype="Attach"],
+            .frappe-control[data-fieldtype="Attach Image"]
+        ) :is(.btn-attach, [data-action="clear_attachment"]):not(:disabled):not(.disabled):not([aria-disabled="true"]):hover,
+html[data-custom-theme]
+        .file-actions .file-action-buttons > button.btn:not(:disabled):not(.disabled):not([aria-disabled="true"]):hover {
+    background-color:
+        var(--ct-button-hover, var(--ct-primary-hover)) !important;
+
+    color:
+        var(--ct-button-text, var(--ct-primary-text)) !important;
+}
+
+html[data-custom-theme] :is(
+            .frappe-control[data-fieldtype="Attach"],
+            .frappe-control[data-fieldtype="Attach Image"]
+        ) :is(.btn-attach, [data-action="clear_attachment"]):not(:disabled):not(.disabled):not([aria-disabled="true"]) :is(svg, .icon, use),
+html[data-custom-theme]
+        .file-actions .file-action-buttons > button.btn:not(:disabled):not(.disabled):not([aria-disabled="true"]) :is(svg, .icon, use) {
+    color: inherit !important;
+    --icon-stroke: currentColor !important;
+    stroke: currentColor !important;
+}
+
+/* END: Attachment Button Fix */
+
+/* BEGIN: Desktop Search Fix */
+
+html[data-custom-theme]
+.desktop-navbar .search-widget-button {
+    background-color: var(--ct-input) !important;
+    color: var(--ct-field-text, var(--ct-text)) !important;
+
+    border: 1px solid
+        var(--ct-field-border, var(--ct-border)) !important;
+
+    border-radius: var(--ct-radius);
+
+    --text-light: var(--ct-field-text, var(--ct-text));
+    --text-muted: var(--ct-field-text, var(--ct-text));
+    --icon-stroke: currentColor;
+}
+
+html[data-custom-theme]
+.desktop-navbar .search-widget-button
+:is(.search-widget-icon,
+    .search-widget-label,
+    .search-widget-shortcut) {
+    color: inherit !important;
+    opacity: 1 !important;
+}
+
+html[data-custom-theme]
+.desktop-navbar .search-widget-button
+.search-widget-icon :is(svg, use) {
+    color: inherit !important;
+    stroke: currentColor !important;
+    --icon-stroke: currentColor !important;
+    opacity: 1 !important;
+}
+
+html[data-custom-theme]
+.desktop-navbar .search-widget-button:hover {
+    background-color: var(--ct-input) !important;
+    border-color: var(--ct-primary) !important;
+}
+
+html[data-custom-theme]
+.desktop-navbar .search-widget-button:focus-visible {
+    outline: 2px solid var(--ct-primary);
+    outline-offset: 2px;
+}
+
+/* END: Desktop Search Fix */
+
+
+/* BEGIN: Global Dynamic Buttons */
+
+html[data-custom-theme] :is(.btn.btn-primary, .btn.btn-default, .btn.btn-secondary, .es-button, .btn-modal-secondary):is(:not([data-theme]), [data-theme="gray"]):not(.btn-danger, .btn-success, .btn-warning, .btn-info, .btn-link):not(:disabled, .disabled, [aria-disabled="true"], [aria-busy="true"], [aria-invalid="true"]):not(.filter-selector *, .sort-selector *, .filter-section *, .filter-area *, .list-page-form *, .search-widget-button, .dropdown-menu *, .awesomplete *, .grid-row *, .btn-reset) {
+    background-color:
+        var(--ct-button-bg, var(--ct-primary)) !important;
+
+    color:
+        var(--ct-button-text, var(--ct-primary-text)) !important;
+
+    border: 1px solid
+        var(--ct-button-border, var(--ct-border)) !important;
+
+    --bt-fg:
+        var(--ct-button-text, var(--ct-primary-text)) !important;
+
+    --bt-solid-bg:
+        var(--ct-button-bg, var(--ct-primary)) !important;
+
+    --bt-solid-fg:
+        var(--ct-button-text, var(--ct-primary-text)) !important;
+
+    --bt-fill-bg:
+        var(--ct-button-bg, var(--ct-primary)) !important;
+
+    --bt-border:
+        var(--ct-button-border, var(--ct-border)) !important;
+
+    --icon-stroke: currentColor;
+}
+
+html[data-custom-theme] :is(.btn.btn-primary, .btn.btn-default, .btn.btn-secondary, .es-button, .btn-modal-secondary):is(:not([data-theme]), [data-theme="gray"]):not(.btn-danger, .btn-success, .btn-warning, .btn-info, .btn-link):not(:disabled, .disabled, [aria-disabled="true"], [aria-busy="true"], [aria-invalid="true"]):not(.filter-selector *, .sort-selector *, .filter-section *, .filter-area *, .list-page-form *, .search-widget-button, .dropdown-menu *, .awesomplete *, .grid-row *, .btn-reset):is(:hover, :active) {
+    background-color:
+        var(--ct-button-hover, var(--ct-primary-hover)) !important;
+
+    color:
+        var(--ct-button-text, var(--ct-primary-text)) !important;
+}
+
+html[data-custom-theme] :is(.btn.btn-primary, .btn.btn-default, .btn.btn-secondary, .es-button, .btn-modal-secondary):is(:not([data-theme]), [data-theme="gray"]):not(.btn-danger, .btn-success, .btn-warning, .btn-info, .btn-link):not(:disabled, .disabled, [aria-disabled="true"], [aria-busy="true"], [aria-invalid="true"]):not(.filter-selector *, .sort-selector *, .filter-section *, .filter-area *, .list-page-form *, .search-widget-button, .dropdown-menu *, .awesomplete *, .grid-row *, .btn-reset) :is(.es-button__label, .button-label) {
+    color: inherit !important;
+}
+
+/* END: Global Dynamic Buttons */

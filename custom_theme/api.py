@@ -46,7 +46,8 @@ def get_available_themes():
         "font_family",
         "font_size",
         "icon_size",
-        "menu_icon_configuration"
+        "menu_icon_configuration",
+        
     ] + color_fields
 
     return frappe.get_all(

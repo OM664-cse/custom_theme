@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 1920 1080">
+    <defs>
+        <linearGradient id="bg" x2="1" y2="1">
+            <stop stop-color="#e1f5ec"/>
+            <stop offset="1" stop-color="#81c7aa"/>
+        </linearGradient>
+        <linearGradient id="wave" x2="0.5" y2="1">
+            <stop stop-color="#81c7aa"/>
+            <stop offset=".5" stop-color="#146c51"/>
+            <stop offset="1" stop-color="#81c7aa"/>
+        </linearGradient>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#bg)"/>
+    <path d="M0 696 C640 80 1136 1440 1920 400
+    L1920 1080 L0 1080Z" fill="url(#wave)"/>
+    <path d="M0 832 C640 240 1280 1480 1920 608"
+    fill="none" stroke="#e1f5ec"
+    stroke-width="24" opacity=".7"/>
+</svg>

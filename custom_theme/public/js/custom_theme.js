@@ -44,6 +44,13 @@
         }
     }
 
+    const childTableColorMap = {
+        child_table_header_color: "--ct-child-header-bg",
+        child_table_header_text_color: "--ct-child-header-text",
+        child_table_border_color: "--ct-child-border",
+        child_table_row_hover_color: "--ct-child-hover",
+    };
+
     const listColorMap = {
     "filter_background": "--ct-filter-bg",
     "filter_text_color": "--ct-filter-text",
@@ -186,6 +193,8 @@
         );
     }
 
+
+
     window.custom_theme = {
         async getThemes() {
             const response = await frappe.call({
@@ -202,7 +211,7 @@
             root.style.removeProperty("--ct-font-family");
             root.style.removeProperty("--ct-font-size");
 
-            Object.values({...colorMap, ...buttonColorMap, ...listColorMap, ...formColorMap, ...panelColorMap}).forEach(variable => {
+            Object.values({...colorMap, ...buttonColorMap, ...listColorMap, ...childTableColorMap, ...formColorMap, ...panelColorMap}).forEach(variable => {
                 root.style.removeProperty(variable);
             });
 
@@ -218,7 +227,7 @@
                 throw new Error("Theme configuration not found.");
             }
 
-            for (const field of Object.keys({...colorMap, ...buttonColorMap, ...listColorMap, ...formColorMap, ...panelColorMap})) {
+            for (const field of Object.keys({...colorMap, ...buttonColorMap, ...listColorMap, ...childTableColorMap, ...formColorMap, ...panelColorMap})) {
                 if (
                     theme[field] !== null &&
                     theme[field] !== undefined &&
@@ -256,7 +265,7 @@
                 }
             );
 
-            Object.entries({...buttonColorMap, ...listColorMap, ...formColorMap, ...panelColorMap}).forEach(
+            Object.entries({...buttonColorMap, ...listColorMap, ...childTableColorMap, ...formColorMap, ...panelColorMap}).forEach(
                 ([field, variable]) => {
                     if (validColor(theme[field])) {
                         root.style.setProperty(

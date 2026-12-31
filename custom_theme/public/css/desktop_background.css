@@ -1,0 +1,18 @@
+/*
+ * Desktop Background Settings
+ * Independent from other theme styling.
+ */
+
+html[data-ct-wallpaper]
+.desktop-wrapper {
+    background-image: var(--ct-desktop-wallpaper) !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    min-height: 100vh;
+}
+
+html[data-ct-wallpaper]
+.desktop-wrapper .desktop-container {
+    background-color: transparent !important;
+}

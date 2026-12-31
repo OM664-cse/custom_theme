@@ -1,0 +1,258 @@
+
+/* Dynamic Desktop Home Page */
+
+.desktop-wrapper.ct-home-active {
+    min-height: 100vh;
+    --ct-home-text: #242424;
+    --ct-home-card: rgba(255, 255, 255, 0.88);
+    --ct-home-accent: #b88a32;
+}
+
+.desktop-wrapper.ct-home-active .desktop-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 40px 5.5% !important;
+    background: transparent !important;
+}
+
+.ct-home-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 42px;
+    color: var(--ct-home-text);
+}
+
+.ct-home-greeting {
+    font-size: clamp(22px, 2.6vw, 38px);
+    font-weight: 400;
+}
+
+.ct-home-user {
+    font-size: clamp(28px, 3.5vw, 52px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ct-home-message {
+    font-size: clamp(15px, 1.5vw, 22px);
+    margin-top: 10px;
+}
+
+.ct-home-line {
+    width: 110px;
+    height: 3px;
+    margin-top: 12px;
+    background: var(--ct-home-accent);
+}
+
+.ct-home-date {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: var(--ct-home-card);
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.ct-home-active .icons-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+}
+
+.ct-home-active .icons-container > .icons {
+    display: grid !important;
+    grid-template-columns:
+        repeat(auto-fit, minmax(135px, 180px)) !important;
+    justify-content: center !important;
+    gap: 22px !important;
+}
+
+.ct-home-active .icons > .desktop-icon {
+    width: 100% !important;
+    min-height: 160px;
+    padding: 20px 12px !important;
+    border-radius: 18px;
+    background: var(--ct-home-card);
+    border: 1px solid rgba(255,255,255,.6);
+    box-shadow: 0 5px 18px rgba(0,0,0,.09);
+    backdrop-filter: blur(10px);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.ct-home-active .icons > .desktop-icon:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.14);
+}
+
+.ct-home-active .desktop-icon .icon-title {
+    color: var(--ct-home-text) !important;
+    font-weight: 600;
+    white-space: normal !important;
+}
+
+.ct-home-active .desktop-icon .icon-caption {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .ct-home-header {
+        flex-direction: column-reverse;
+        gap: 18px;
+    }
+
+    .desktop-wrapper.ct-home-active .desktop-container {
+        padding: 24px 16px !important;
+    }
+
+    .ct-home-active .icons-container > .icons {
+        grid-template-columns:
+            repeat(auto-fit, minmax(110px, 1fr)) !important;
+        gap: 12px !important;
+    }
+}
+
+
+/* BEGIN: Company Branding */
+
+.ct-company-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.ct-company-branding {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--ct-home-text, #242424);
+}
+
+.ct-company-branding img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+.ct-company-details {
+    border-left: 2px solid currentColor;
+    padding-left: 18px;
+}
+
+.ct-company-name {
+    font-size: clamp(26px, 3vw, 44px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ct-company-tagline {
+    font-size: 15px;
+    margin-top: 6px;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .ct-company-right {
+        align-items: flex-start;
+    }
+
+    .ct-company-branding img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .ct-company-tagline {
+        font-size: 12px;
+        white-space: normal;
+    }
+}
+
+/* END: Company Branding */
+
+
+/* BEGIN: Compact Desktop Cards */
+
+.desktop-wrapper.ct-home-active .icons-container > .icons {
+    grid-template-columns: repeat(auto-fit, 100px) !important;
+    justify-content: center;
+    gap: 20px !important;
+}
+
+.desktop-wrapper.ct-home-active .desktop-icon {
+    width: 100px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 4px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+.desktop-wrapper.ct-home-active .desktop-icon .icon-container {
+    width: 64px !important;
+    height: 64px !important;
+    padding: 8px !important;
+    margin: 0 auto !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    border-radius: 14px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    box-shadow: 0 3px 10px rgba(30, 20, 80, 0.10);
+}
+
+.desktop-wrapper.ct-home-active .icon-container img.app-icon {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain;
+}
+
+.desktop-wrapper.ct-home-active .icon-caption {
+    margin-top: 8px !important;
+    text-align: center;
+}
+
+/* END: Compact Desktop Cards */
+
+/* BEGIN: Wallpaper Colour Settings */
+
+.desktop-wrapper.ct-home-active {
+    --ct-home-text: var(--ct-wallpaper-text, #242424);
+    --ct-home-card: var(
+        --ct-wallpaper-card,
+        rgba(128,128,128,.20)
+    );
+}
+
+.desktop-wrapper.ct-home-active :is(
+    .ct-home-header,
+    .ct-home-greeting,
+    .ct-home-user,
+    .ct-home-message,
+    .ct-company-branding,
+    .ct-company-name,
+    .ct-company-tagline,
+    .ct-home-date,
+    .icon-title,
+    .icon-subtitle
+) {
+    color: var(--ct-home-text) !important;
+}
+
+.desktop-wrapper.ct-home-active .ct-home-date,
+.desktop-wrapper.ct-home-active .desktop-icon .icon-container {
+    background: var(--ct-home-card) !important;
+    border: 1px solid rgba(255,255,255,.20);
+    backdrop-filter: blur(12px);
+}
+
+/* END: Wallpaper Colour Settings */

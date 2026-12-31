@@ -28,6 +28,12 @@
   "table_border_color",
   "table_row_hover_color",
   "dropdown_highlight_color",
+  "child_table_settings",
+  "child_table_header_color",
+  "child_table_header_text_color",
+  "child_table_settings_column",
+  "child_table_border_color",
+  "child_table_row_hover_color",
   "form_settings",
   "input_background",
   "field_text_color",
@@ -209,6 +215,35 @@
    "label": "Dropdown Highlight Colour",
    "reqd": 0,
    "hidden": 0
+  },
+  {
+   "fieldname": "child_table_settings",
+   "fieldtype": "Section Break",
+   "label": "Child Table Settings"
+  },
+  {
+   "fieldname": "child_table_header_color",
+   "fieldtype": "Color",
+   "label": "Table Header Colour"
+  },
+  {
+   "fieldname": "child_table_header_text_color",
+   "fieldtype": "Color",
+   "label": "Table Header Text Colour"
+  },
+  {
+   "fieldname": "child_table_settings_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "child_table_border_color",
+   "fieldtype": "Color",
+   "label": "Table Border Colour"
+  },
+  {
+   "fieldname": "child_table_row_hover_color",
+   "fieldtype": "Color",
+   "label": "Table Row Hover Colour"
   },
   {
    "fieldname": "form_settings",

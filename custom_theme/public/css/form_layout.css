@@ -1,0 +1,20 @@
+/*
+ * Independent Form Width
+ * Applicable to default and custom themes.
+ */
+
+body[data-route^="Form"] .std-form-layout {
+    --page-max-width: 100%;
+}
+
+body[data-route^="Form"] .std-form-layout :is(
+    .section-head,
+    .section-body,
+    .form-section-description
+) {
+    max-width: 100% !important;
+}
+
+body[data-route^="Form"] .form-footer {
+    max-width: 100% !important;
+}

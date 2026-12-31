@@ -291,3 +291,14 @@ app_include_js = [
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+
+# BEGIN: Custom Login Page
+web_include_css = [
+    "/assets/custom_theme/css/custom_login.css?v=e0aa6fdbdf2b"
+]
+
+web_include_js = [
+    "/assets/custom_theme/js/custom_login.js?v=8d3a21853227"
+]
+# END: Custom Login Page

@@ -20,6 +20,13 @@ frappe.pages["custom-theme"].on_page_load = function (wrapper) {
 
         const themes = await window.custom_theme.getThemes();
 
+        const response = await frappe.call({
+            method: "custom_theme.api.get_theme_preference",
+            type: "GET"
+        });
+
+        const selected = response.message || "default";
+
         if (!themes.length) {
             $("<p>")
                 .text(__("No enabled themes found."))
@@ -78,9 +85,19 @@ frappe.pages["custom-theme"].on_page_load = function (wrapper) {
                 )
                 .appendTo(card);
 
+            const isApplied = selected === theme.theme_code;
+
+            if (isApplied) {
+                $("<p>")
+                    .addClass("indicator-pill green")
+                    .text(__("Currently Applied"))
+                    .appendTo(card);
+            }
+
             $("<button>")
                 .addClass("btn btn-primary")
-                .text(__("Apply Theme"))
+                .text(isApplied ? __("Applied") : __("Apply Theme"))
+                .prop("disabled", isApplied)
                 .appendTo(card)
                 .on("click", async function () {
                     const button = $(this);
@@ -96,6 +113,8 @@ frappe.pages["custom-theme"].on_page_load = function (wrapper) {
                             message: __("Theme applied"),
                             indicator: "green"
                         });
+
+                        await renderThemes();
                     } catch (error) {
                         console.error(error);
 
@@ -118,6 +137,7 @@ frappe.pages["custom-theme"].on_page_load = function (wrapper) {
         __("Reset to Default"),
         async function () {
             await window.custom_theme.reset();
+            await renderThemes();
 
             frappe.show_alert({
                 message: __("Default theme restored"),
@@ -126,5 +146,10 @@ frappe.pages["custom-theme"].on_page_load = function (wrapper) {
         }
     );
 
+    wrapper.refresh_themes = renderThemes;
     renderThemes().catch(console.error);
+};
+
+frappe.pages["custom-theme"].on_page_show = function (wrapper) {
+    wrapper.refresh_themes?.().catch(console.error);
 };

@@ -1,0 +1,20 @@
+{
+    "heading_colour": "#ffffff",
+    "description_colour": "#dce7ff",
+    "card_background": "#ffffff",
+    "card_text": "#10234c",
+    "input_background": "#ffffff",
+    "input_border": "#cdd7e9",
+    "input_text": "#10234c",
+    "button_text": "#ffffff",
+    "background_image": "/assets/custom_theme/images/assimilate-login-building.webp",
+    "company_logo": "/assets/custom_theme/images/assimilate-logo.webp",
+    "name": "Emerald Green",
+    "value": "emerald-green",
+    "background_start": "#022c22",
+    "background_end": "#065f46",
+    "background_accent": "#059669",
+    "accent_colour": "#6ee7b7",
+    "button_start": "#047857",
+    "button_end": "#059669"
+}

@@ -1,0 +1,20 @@
+{
+    "heading_colour": "#ffffff",
+    "description_colour": "#dce7ff",
+    "card_background": "#ffffff",
+    "card_text": "#10234c",
+    "input_background": "#ffffff",
+    "input_border": "#cdd7e9",
+    "input_text": "#10234c",
+    "button_text": "#ffffff",
+    "background_image": "/assets/custom_theme/images/assimilate-login-building.webp",
+    "company_logo": "/assets/custom_theme/images/assimilate-logo.webp",
+    "name": "Midnight Gold",
+    "value": "midnight-gold",
+    "background_start": "#111111",
+    "background_end": "#292419",
+    "background_accent": "#806321",
+    "accent_colour": "#e6c76c",
+    "button_start": "#96701c",
+    "button_end": "#bd943c"
+}

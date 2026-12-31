@@ -11,9 +11,36 @@ from frappe.model.document import Document
 class CustomThemeConfiguration(Document):
 
     def validate(self):
+        self.validate_theme_name()
         self.validate_theme_code()
         self.validate_colors()
         self.validate_font_family()
+
+    def validate_theme_name(self):
+        theme_name = (self.theme_name or "").strip()
+
+        if not theme_name:
+            frappe.throw(_("Theme Name is required."))
+
+        duplicate = frappe.db.sql(
+            """
+            SELECT name
+            FROM `tabCustom Theme Configuration`
+            WHERE LOWER(TRIM(theme_name)) = LOWER(%s)
+              AND name != %s
+            LIMIT 1
+            """,
+            (theme_name, self.name or "")
+        )
+
+        if duplicate:
+            frappe.throw(
+                _('A theme with the name "{0}" already exists. '
+                  'Please enter a different theme name.').format(theme_name),
+                title=_("Duplicate Theme Name")
+            )
+
+        self.theme_name = theme_name
 
     def validate_theme_code(self):
         theme_code = (self.theme_code or "").strip()

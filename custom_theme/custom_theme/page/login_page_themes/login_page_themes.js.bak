@@ -1,0 +1,230 @@
+frappe.pages["login-page-themes"].on_page_load = function (wrapper) {
+    const page = frappe.ui.make_app_page({
+        parent: wrapper,
+        title: "Login Page Themes",
+        single_column: true
+    });
+
+    const grid = $("<div>").css({
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+        gap: "20px",
+        padding: "20px 0"
+    }).appendTo(page.main);
+
+    const api = "custom_theme.login_theme.";
+
+    async function call(method, args = {}, type = "GET") {
+        const response = await frappe.call({
+            method: api + method,
+            args,
+            type
+        });
+
+        return response.message;
+    }
+
+    function preview(theme, parent) {
+        const box = $("<div>").css({
+            display: "flex",
+            height: "180px",
+            overflow: "hidden",
+            borderRadius: "10px",
+            background: "#edf1f7"
+        }).appendTo(parent);
+
+        const brand = $("<div>").css({
+            width: "56%",
+            padding: "15px",
+            color: theme.heading_colour,
+            background: `linear-gradient(145deg,
+                ${theme.background_start},
+                ${theme.background_end})`
+        }).appendTo(box);
+
+        $("<img>").attr("src", theme.company_logo).css({
+            width: "65px",
+            height: "45px",
+            objectFit: "contain"
+        }).appendTo(brand);
+
+        $("<h5>").text("Welcome to").css({
+            color: theme.heading_colour,
+            marginTop: "15px"
+        }).appendTo(brand);
+
+        $("<strong>").text("Assimilate Technologies")
+            .css("color", theme.accent_colour)
+            .appendTo(brand);
+
+        const right = $("<div>").css({
+            width: "44%",
+            padding: "12px",
+            display: "flex",
+            alignItems: "center"
+        }).appendTo(box);
+
+        const card = $("<div>").css({
+            width: "100%",
+            padding: "12px",
+            borderRadius: "8px",
+            background: theme.card_background,
+            color: theme.card_text
+        }).appendTo(right);
+
+        $("<div>").text("Sign In").css({
+            textAlign: "center",
+            fontWeight: "bold",
+            marginBottom: "10px"
+        }).appendTo(card);
+
+        ["Email", "Password"].forEach(label => {
+            $("<div>").text(label).css({
+                fontSize: "9px",
+                padding: "5px",
+                marginBottom: "7px",
+                borderRadius: "4px",
+                background: theme.input_background,
+                color: theme.input_text,
+                border: `1px solid ${theme.input_border}`
+            }).appendTo(card);
+        });
+
+        $("<div>").text("Sign In").css({
+            textAlign: "center",
+            fontSize: "10px",
+            padding: "6px",
+            borderRadius: "4px",
+            color: theme.button_text,
+            background: `linear-gradient(100deg,
+                ${theme.button_start}, ${theme.button_end})`
+        }).appendTo(card);
+    }
+
+    function makeCard() {
+        return $("<div>").css({
+            padding: "16px",
+            border: "1px solid var(--border-color)",
+            background: "var(--card-bg)",
+            borderRadius: "12px"
+        }).appendTo(grid);
+    }
+
+    async function render() {
+        const [themes, preference] = await Promise.all([
+            call("get_themes"),
+            call("get_preference")
+        ]);
+
+        grid.empty();
+
+        const selected = preference === "default"
+            ? "corporate-blue"
+            : preference;
+
+        themes.forEach(theme => {
+            const card = makeCard();
+            const applied = selected === theme.value;
+
+            preview(theme, card);
+
+            $("<h4>").text(theme.name)
+                .css("margin", "15px 0 8px")
+                .appendTo(card);
+
+            $("<p>").text(
+                applied ? "Currently Applied" : "Ready to Apply"
+            ).css({
+                color: applied ? "#16a34a" : "var(--text-muted)"
+            }).appendTo(card);
+
+            $("<button>")
+                .addClass("btn btn-default btn-sm")
+                .text("Preview")
+                .appendTo(card)
+                .on("click", () => {
+                    const dialog = new frappe.ui.Dialog({
+                        title: theme.name,
+                        size: "large",
+                        fields: [{
+                            fieldtype: "HTML",
+                            fieldname: "preview"
+                        }]
+                    });
+
+                    preview(
+                        theme,
+                        dialog.fields_dict.preview.$wrapper
+                    );
+
+                    dialog.show();
+                });
+
+            $("<button>")
+                .addClass("btn btn-primary btn-sm ml-2")
+                .text(applied ? "Applied" : "Apply Theme")
+                .prop("disabled", applied)
+                .appendTo(card)
+                .on("click", async function () {
+                    await call("save_preference", {
+                        theme: theme.value
+                    }, "POST");
+
+                    frappe.show_alert({
+                        message: "Login theme applied",
+                        indicator: "green"
+                    });
+
+                    await render();
+                });
+        });
+
+        const custom = makeCard();
+
+        $("<div>").text("+").css({
+            height: "180px",
+            display: "grid",
+            placeItems: "center",
+            fontSize: "48px",
+            border: "2px dashed var(--border-color)",
+            borderRadius: "10px"
+        }).appendTo(custom);
+
+        $("<h4>").text("Custom Login Theme")
+            .css("marginTop", "15px")
+            .appendTo(custom);
+
+        $("<p>").text("Create your own login design")
+            .appendTo(custom);
+
+        $("<button>")
+            .addClass("btn btn-default btn-sm")
+            .text("Customize Theme")
+            .prop("disabled", true)
+            .appendTo(custom);
+    }
+
+    page.set_primary_action("Refresh Themes", render);
+
+    page.set_secondary_action("Reset to Default", async () => {
+        await call("save_preference", {
+            theme: "default"
+        }, "POST");
+
+        frappe.show_alert({
+            message: "Default login theme restored",
+            indicator: "green"
+        });
+
+        await render();
+    });
+
+    wrapper.refresh_login_themes = render;
+    render();
+};
+
+frappe.pages["login-page-themes"].on_page_show = function (wrapper) {
+    if (wrapper.refresh_login_themes) {
+        wrapper.refresh_login_themes();
+    }
+};
